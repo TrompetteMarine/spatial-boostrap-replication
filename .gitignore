@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+legacy/manuscript/
+legacy/baseline/output/
+legacy/baseline/figures/
+legacy/baseline/data/
+legacy/*/*.csv*
+results/independent/

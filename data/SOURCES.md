@@ -1,0 +1,26 @@
+# US Historical Climatology Network
+
+Use the archived files to reproduce the experiment. The latest links change with time. The raw archives in this directory identify release 2.5.5.20261225 and were retrieved on 26 December 2026. The [field receipt](../legacy/spatial/field.receipt) records the digests used by both programs.
+
+| Local file | Source |
+|---|---|
+| tavg.tar.gz | [NOAA raw monthly mean temperatures](https://www.ncei.noaa.gov/pub/data/ushcn/v2.5/ushcn.tavg.latest.raw.tar.gz) |
+| prcp.tar.gz | [NOAA raw monthly total precipitation](https://www.ncei.noaa.gov/pub/data/ushcn/v2.5/ushcn.prcp.latest.raw.tar.gz) |
+| ushcn-v2.5-stations.txt | [Station list](https://www.ncei.noaa.gov/pub/data/ushcn/v2.5/ushcn-v2.5-stations.txt) |
+| readme.txt | [Format guide](https://www.ncei.noaa.gov/pub/data/ushcn/v2.5/readme.txt) |
+
+Menne, M. J. and Williams, C. N., Jr. (2012). United States Historical Climatology Network, version 2.5.5.20261225. NOAA National Centers for Environmental Information. [Dataset DOI](https://doi.org/10.7289/V56W98B4). See also Menne, Williams and Vose (2009), The United States Historical Climatology Network monthly temperature data, version 2, Bulletin of the American Meteorological Society 90, [article DOI](https://doi.org/10.1175/2008BAMS2613.1).
+
+This is a fixed vintage of the NOAA raw product. Raw records still reflect database construction and quality processing. The study compares paired-month amounts at observed sites. Recording gaps enter through fixed zero contribution weights. It makes no claim to recover an unobserved, complete national field. The independent audit reports the undefined I and dot measurement flags and distinguishes them from the quality flag.
+
+## Unemployment and state locations
+
+The [Bureau of Labor Statistics state archive](https://download.bls.gov/pub/time.series/la/la.data.3.AllStatesS) was retrieved on 26 December 2026. This vintage includes data through November 2026. See [Local Area Unemployment Statistics methods](https://www.bls.gov/lau/laumthd.htm). Use seasonally adjusted monthly state unemployment rates, units of percentage points, series LASST followed by a two-digit state FIPS code, twelve zeros and 3. Alabama is LASST010000000000003. Ignore annual codes. The 48 contiguous states each have 577 monthly levels from December 1976 through December 2024. The resulting 576 first differences make 48 blocks of 12. January shares its lagged level with the previous year. No seasonal adjustment is re-estimated.
+
+The US Census Bureau provides the [2020 state mean population centres](https://www2.census.gov/geo/docs/reference/cenpop2020/CenPop2020_Mean_ST.txt), with [source documentation](https://www.census.gov/geographies/reference-files/2020/geo/2020-centers-population.html). Use STATEFP, latitude and longitude for the contiguous states. The frame excludes Alaska, Hawaii, the District of Columbia and Puerto Rico. Each state receives one location and one score. This represents a sum of state rate changes with equal weights. It is not the national unemployment rate. The fixed modern centres and revised rates are suitable for retrospective reconstruction only.
+
+## Common frame and integrity
+
+Use a spherical Lambert azimuthal equal-area projection with radius 6371 km and origin 39° N, 96° W. Distances are coordinatewise projected separations. The design is padded to 12,000 km per side. All physical pair separations in each coordinate are below half this side. The centring correction uses the entire padded area.
+
+The raw files come from US federal statistical agencies. The outputs in this repository were produced for the accompanying study. No agency endorsement is implied. [SHA256DATA](../SHA256DATA) identifies the archived bytes, including text encoding and original line endings. Another download can differ even at the same URL.
