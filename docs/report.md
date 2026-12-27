@@ -77,6 +77,10 @@ The temperature block label is the second year of each disjoint pair. State bloc
 
 The final row is an exploratory sensitivity check with the same training coefficient. The year 2020 accounts for 99.41% of the full unemployment denominator. The estimates concern recorded second moments. No independence, stationarity or future coverage conclusion follows from this comparison.
 
-## 5. Reproduction checks
+## 5. Target audits
 
-Run the [commands in the README](../README.md). The default run checks input hashes, every summary against its draw file, exact layout witnesses, singular and boundary cases, and all 88 historical blocks against a second raw-data implementation. That implementation uses integer tenths of a percentage point, a tangent-plane calculation for the map projection and separate diagonal and unordered-pair contractions. The optional full audit recomputes both endpoints of every interval and every hit and empty indicator. Small numerical differences across BLAS libraries are possible. The printed results are checked at their stated precision.
+The [audit report](audit.md) gives the sampling designs, exact BLS argument, known-truth coverage, interval lengths, estimated drift and a deterministic fixed-panel alternative. The audit uses the unscaled signed correction. The historical comparison in Section 4 has a separate fitted coefficient.
+
+## 6. Reproduction checks
+
+Run the [commands in the README](../README.md). The default run checks input hashes, every summary against its draw file, exact layout witnesses, singular and boundary cases, and all 88 historical blocks against a second raw-data implementation. That implementation uses integer tenths of a percentage point, a tangent-plane calculation for the map projection and separate diagonal and unordered-pair contractions. The optional full audit recomputes both endpoints and hit and empty indicators for every archived baseline interval. It also reproduces all 600 rows for the five target audit files from an independent decoding of the original panels. Small numerical differences across BLAS libraries are possible. The printed results are checked at their stated precision.

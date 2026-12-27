@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="452" viewBox="0 0 1120 452" role="img" aria-labelledby="title desc">
+<title id="title">Inclusion, coverage and relative length by audit size</title>
+<desc id="desc">The fixed BLS panel has zero inclusion for every audit size from 26 to 80. Independent empirical draws have low coverage even at k = 120. The priority bounds apply only to the fixed panels.</desc>
+<rect width="1120" height="452" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="15">
+<path d="M64,27 L92,27" stroke="#18599b" stroke-width="2.8" stroke-dasharray="none"/>
+<g transform="translate(78.00 27.00)" fill="#18599b"><circle r="3.9"/></g>
+<text x="103" y="33" font-size="17" fill="#162c40" text-anchor="start" font-weight="400">NOAA</text>
+<path d="M208,27 L236,27" stroke="#cc421d" stroke-width="2.8" stroke-dasharray="none"/>
+<g transform="translate(222.00 27.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<text x="247" y="33" font-size="17" fill="#162c40" text-anchor="start" font-weight="400">BLS</text>
+<path d="M330,27 L358,27" stroke="#007660" stroke-width="2.8" stroke-dasharray="none"/>
+<g transform="translate(344.00 27.00)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<text x="369" y="33" font-size="17" fill="#162c40" text-anchor="start" font-weight="400">BLS excluding 2020</text>
+<path d="M644,27 L676,27" stroke="#162c40" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="686" y="33" font-size="17" fill="#162c40" text-anchor="start" font-weight="400">Expected pivot length (right panel)</text>
+<path d="M22,52 L1098,52" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="22" y="84" font-size="20" fill="#162c40" text-anchor="start" font-weight="700">Fixed-panel inclusion</text>
+<text x="22" y="108" font-size="15" fill="#495e70" text-anchor="start" font-weight="400">Uniform audits without replacement</text>
+<rect x="100.24" y="139" width="147.50" height="220" fill="#fdf0e8"/>
+<path d="M62,359 L357,359" stroke="#bbc8d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="53" y="364" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">0%</text>
+<path d="M62,304 L357,304" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="53" y="309" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">25%</text>
+<path d="M62,249 L357,249" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="53" y="254" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">50%</text>
+<path d="M62,194 L357,194" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="53" y="199" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">75%</text>
+<path d="M62,139 L357,139" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="53" y="144" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">100%</text>
+<path d="M62,364 L62,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="62" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">12</text>
+<path d="M127.556,364 L127.556,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="127.556" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">36</text>
+<path d="M193.111,364 L193.111,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="193.111" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">60</text>
+<path d="M258.667,364 L258.667,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="258.667" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">84</text>
+<path d="M324.222,364 L324.222,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="324.222" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">108</text>
+<path d="M357,364 L357,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="357" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">120</text>
+<text x="173.991" y="261" font-size="15" fill="#9d3216" text-anchor="middle" font-weight="700">BLS inclusion</text>
+<text x="173.991" y="282" font-size="15" fill="#9d3216" text-anchor="middle" font-weight="400">0% at k = 26–80</text>
+<polyline points="62.00,150.11 94.78,147.02 127.56,144.32 160.33,142.28 193.11,140.72 225.89,139.76 258.67,139.23 291.44,139.03 324.22,139.00 357.00,139.00" fill="none" stroke="#18599b" stroke-linejoin="round" stroke-width="2.8"/>
+<g transform="translate(62.00 150.11)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(94.78 147.02)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(127.56 144.32)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(160.33 142.28)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(193.11 140.72)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(225.89 139.76)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(258.67 139.23)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(291.44 139.03)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(324.22 139.00)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(357.00 139.00)" fill="#18599b"><circle r="3.9"/></g>
+<polyline points="62.00,195.25 94.78,184.36 127.56,174.15 160.33,165.09 193.11,155.79 225.89,147.32 258.67,142.71 291.44,139.83 324.22,139.00" fill="none" stroke="#007660" stroke-linejoin="round" stroke-width="2.8"/>
+<g transform="translate(62.00 195.25)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(94.78 184.36)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(127.56 174.15)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(160.33 165.09)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(193.11 155.79)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(225.89 147.32)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(258.67 142.71)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(291.44 139.83)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(324.22 139.00)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<polyline points="62.00,333.66 94.78,358.99 100.24,359.00 127.56,359.00 160.33,359.00 193.11,359.00 225.89,359.00 247.74,359.00 258.67,348.63 291.44,183.41 324.22,161.26 357.00,139.00" fill="none" stroke="#cc421d" stroke-linejoin="round" stroke-width="2.8"/>
+<g transform="translate(62.00 333.66)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(94.78 358.99)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(127.56 359.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(160.33 359.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(193.11 359.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(225.89 359.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(258.67 348.63)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(291.44 183.41)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(324.22 161.26)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(357.00 139.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<text x="388" y="84" font-size="20" fill="#162c40" text-anchor="start" font-weight="700">Empirical-law coverage</text>
+<text x="388" y="108" font-size="15" fill="#495e70" text-anchor="start" font-weight="400">Independent draws with replacement</text>
+<path d="M428,359 L723,359" stroke="#bbc8d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="419" y="364" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">0%</text>
+<path d="M428,304 L723,304" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="419" y="309" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">25%</text>
+<path d="M428,249 L723,249" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="419" y="254" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">50%</text>
+<path d="M428,194 L723,194" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="419" y="199" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">75%</text>
+<path d="M428,139 L723,139" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="419" y="144" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">100%</text>
+<path d="M428,364 L428,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="428" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">12</text>
+<path d="M493.556,364 L493.556,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="493.556" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">36</text>
+<path d="M559.111,364 L559.111,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="559.111" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">60</text>
+<path d="M624.667,364 L624.667,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="624.667" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">84</text>
+<path d="M690.222,364 L690.222,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="690.222" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">108</text>
+<path d="M723,364 L723,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="723" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">120</text>
+<path d="M428,150 L723,150" stroke="#80909f" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="723" y="130" font-size="13" fill="#495e70" text-anchor="end" font-weight="400">95% Gaussian reference</text>
+<polyline points="428.00,152.79 460.78,152.16 493.56,151.73 526.33,151.66 559.11,151.60 591.89,151.58 624.67,151.61 657.44,151.51 690.22,151.55 723.00,151.51" fill="none" stroke="#18599b" stroke-linejoin="round" stroke-width="2.8"/>
+<g transform="translate(428.00 152.79)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(460.78 152.16)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(493.56 151.73)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(526.33 151.66)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(559.11 151.60)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(591.89 151.58)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(624.67 151.61)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(657.44 151.51)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(690.22 151.55)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(723.00 151.51)" fill="#18599b"><circle r="3.9"/></g>
+<polyline points="428.00,200.54 460.78,195.16 493.56,192.72 526.33,192.30 559.11,191.63 591.89,190.92 624.67,190.63 657.44,190.28 690.22,190.60" fill="none" stroke="#007660" stroke-linejoin="round" stroke-width="2.8"/>
+<g transform="translate(428.00 200.54)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(460.78 195.16)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(493.56 192.72)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(526.33 192.30)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(559.11 191.63)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(591.89 190.92)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(624.67 190.63)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(657.44 190.28)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(690.22 190.60)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<polyline points="428.00,334.25 460.78,357.86 493.56,358.96 526.33,359.00 559.11,359.00 591.89,359.00 624.67,344.77 657.44,286.45 690.22,277.83 723.00,277.36" fill="none" stroke="#cc421d" stroke-linejoin="round" stroke-width="2.8"/>
+<g transform="translate(428.00 334.25)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(460.78 357.86)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(493.56 358.96)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(526.33 359.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(559.11 359.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(591.89 359.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(624.67 344.77)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(657.44 286.45)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(690.22 277.83)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(723.00 277.36)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<text x="754" y="84" font-size="20" fill="#162c40" text-anchor="start" font-weight="700">Length / target mean</text>
+<text x="754" y="108" font-size="15" fill="#495e70" text-anchor="start" font-weight="400">Priority bounds for fixed panels</text>
+<path d="M794,359 L1089,359" stroke="#bbc8d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="785" y="364" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">0.0</text>
+<path d="M794,304 L1089,304" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="785" y="309" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">0.6</text>
+<path d="M794,249 L1089,249" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="785" y="254" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">1.2</text>
+<path d="M794,194 L1089,194" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="785" y="199" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">1.8</text>
+<path d="M794,139 L1089,139" stroke="#dce4ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="785" y="144" font-size="15" fill="#495e70" text-anchor="end" font-weight="400">2.4</text>
+<path d="M794,364 L794,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="794" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">12</text>
+<path d="M859.556,364 L859.556,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="859.556" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">36</text>
+<path d="M925.111,364 L925.111,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="925.111" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">60</text>
+<path d="M990.667,364 L990.667,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="990.667" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">84</text>
+<path d="M1056.22,364 L1056.22,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="1056.22" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">108</text>
+<path d="M1089,364 L1089,369" stroke="#879dad" stroke-width="1" stroke-dasharray="none"/>
+<text x="1089" y="388" font-size="14" fill="#495e70" text-anchor="middle" font-weight="400">120</text>
+<polyline points="794.00,156.35 826.78,237.49 859.56,264.95 892.33,279.68 925.11,289.16 957.89,295.91 990.67,301.03 1023.44,305.08 1056.22,308.38 1089.00,311.14" fill="none" stroke="#162c40" stroke-linejoin="round" stroke-width="2.8" stroke-dasharray="6 4"/>
+<polyline points="794.00,177.59 826.78,244.65 859.56,285.57 892.33,314.02 925.11,331.53 957.89,342.91 990.67,350.60 1023.44,355.35 1056.22,357.96 1089.00,359.00" fill="none" stroke="#18599b" stroke-linejoin="round" stroke-width="2.8"/>
+<g transform="translate(794.00 177.59)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(826.78 244.65)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(859.56 285.57)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(892.33 314.02)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(925.11 331.53)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(957.89 342.91)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(990.67 350.60)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(1023.44 355.35)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(1056.22 357.96)" fill="#18599b"><circle r="3.9"/></g>
+<g transform="translate(1089.00 359.00)" fill="#18599b"><circle r="3.9"/></g>
+<polyline points="794.00,303.77 826.78,327.61 859.56,339.36 892.33,347.70 925.11,352.66 957.89,355.82 990.67,357.51 1023.44,358.56 1056.22,359.00" fill="none" stroke="#007660" stroke-linejoin="round" stroke-width="2.8"/>
+<g transform="translate(794.00 303.77)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(826.78 327.61)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(859.56 339.36)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(892.33 347.70)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(925.11 352.66)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(957.89 355.82)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(990.67 357.51)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(1023.44 358.56)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<g transform="translate(1056.22 359.00)" fill="#007660"><path d="M0,-5 L5,0 0,5 -5,0Z"/></g>
+<polyline points="794.00,358.19 826.78,358.70 859.56,358.82 892.33,358.88 925.11,358.93 957.89,358.96 990.67,358.98 1023.44,358.99 1056.22,359.00 1089.00,359.00" fill="none" stroke="#cc421d" stroke-linejoin="round" stroke-width="2.8"/>
+<g transform="translate(794.00 358.19)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(826.78 358.70)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(859.56 358.82)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(892.33 358.88)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(925.11 358.93)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(957.89 358.96)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(990.67 358.98)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(1023.44 358.99)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(1056.22 359.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<g transform="translate(1089.00 359.00)" fill="#cc421d"><rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>
+<text x="560" y="428" font-size="17" fill="#162c40" text-anchor="middle" font-weight="700">Number of audited fields, k</text>
+</g></svg>

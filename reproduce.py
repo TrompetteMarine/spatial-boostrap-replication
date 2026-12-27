@@ -1,4 +1,4 @@
-"""Regenerate the paper's results, verify the archived outputs or replay every interval."""
+"""Regenerate the paper's results, verify the archived outputs or run independent replays."""
 
 import argparse
 import hashlib
@@ -19,7 +19,7 @@ def main():
         "--check", action="store_true", help="Use existing results without writing files"
     )
     parser.add_argument(
-        "--audit", action="store_true", help="Independently regenerate every interval"
+        "--audit", action="store_true", help="Run independent checks on the baseline and target audit experiments"
     )
     args = parser.parse_args()
     for key in ["OPENBLAS", "MKL", "OMP", "BLIS"]:
@@ -32,21 +32,25 @@ def main():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Input digest mismatch for {name}")
     print("PASS frozen inputs", flush=True)
-    import checks, layout, raw_panels
+    import audit_checks, checks, layout, raw_panels
 
     if not args.check:
-        import panels, simulate
+        import audit_figure, audits, panels, simulate
 
         OUT.mkdir(exist_ok=True)
         states = panels.run(OUT)
         simulate.run(states, OUT)
+        audits.run(OUT)
+        audit_figure.run(OUT)
     checks.run(OUT)
     raw_panels.run()
     layout.run(OUT)
+    audit_checks.run(OUT)
     if args.audit:
-        import replay
+        import audit_replay, replay
 
         replay.run(OUT)
+        audit_replay.run(OUT)
     print(f"PASS in {monotonic()-start:.1f} seconds")
 
 
