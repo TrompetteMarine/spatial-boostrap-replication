@@ -1,9 +1,0 @@
-panel,normalized,scheme,N,tail,signed,joint,direct
-BLS,False,later,10,9,9,9,9
-BLS,False,masked,20,19,19,19,19
-BLS,True,later,10,10,10,10,10
-BLS,True,masked,20,20,19,19,19
-NOAA,False,later,10,10,10,10,10
-NOAA,False,masked,20,20,19,19,19
-NOAA,True,later,10,10,10,10,10
-NOAA,True,masked,20,20,19,19,19

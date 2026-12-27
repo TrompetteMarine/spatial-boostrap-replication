@@ -1,72 +1,82 @@
-# Computational methods and results
+# Computational report
 
-The paper concerns a normalized spatial total. A complete record reveals its squared value W. The target record contains the variances Q of translated square sums. At base side s let D = 1 − 25(s/H)² and T = (Q(s)/2 − 4Q(2s) + 4.5Q(3s))/D. The complete record supplies the signed difference W − T. The model transfers the expectation of this difference, within a stated discrepancy. The competing absolute procedure bounds all remote covariances before using their signs.
+**Estimating the Variance of a Spatial Sum from Bootstrap Summaries**
 
-The [prospective design](design.md) preceded the grid simulation and historical calculations. The [state-layout simulation](irregular.md) was designed after those results to evaluate the pair envelope. Earlier weather results were already known when this study was planned. Removing the year 2020 in the descriptive ratio is exploratory.
+The target is the variance of the site sum divided by the square root of the number of sites. For a centred field the mean of its squared normalized total $W$ equals this target. Each target replicate supplies moving-square variances $Q_b$. Each independent auxiliary replicate supplies the complete field, hence both $W$ and $Q_b$.
 
-## 1. Gaussian grid
+## 1. Estimation and intervals
 
-Each cell has 2,000 draws. Both samples have m independent fields. The random stream uses NumPy PCG64 seed 260326, sizes 128 then 512, batches of 20, and the archive before the target in each batch. Independent N(0, 0.5) site noise receives a common independent N(0, 1.5/144) shift. This gives covariance 0.5 I + 1.5 P where P is the projection onto constants. The archive has target functional 2. Target variants share the same base samples. Standard errors for two different rows should not be combined as if they were independent.
+For base width $s$ on the square torus of side $H$, set $D_s=1-25(s/H)^2$ and $T_s=(Q_s/2-4Q_{2s}+4.5Q_{3s})/D_s$. The signed estimate adds the auxiliary mean of $W-T_s$ to the target mean of $T_s$. Its drift allowance bounds the absolute difference between the two populations’ expected corrections.
 
-| Scenario | Change to target | True value | Admitted absolute signed drift |
-|---|---|---:|---:|
-| Same | None | 2 | 0 |
-| Local | Independent N(0,1) effect on each aligned two-by-two tile | 6 | 0 |
-| Far ignored | Add covariance 3P | 5 | 0, deliberately false |
-| Far allowed | Add covariance 3P | 5 | 3 |
+For $J$ widths, each scalar sample and scale receives two failure probabilities of $\beta=0.05/(4J)$. With $k=\lfloor m/2\rfloor$, form $S^2$ by averaging the squared half-differences of adjacent disjoint pairs. Every observation contributes to the sample mean. Choose the largest positive
 
-The grid is 12 by 12. Base sides are 1 and 2. Windows have integer sides and periodic origin centring, so each kernel annihilates the constant vector. Reusing the unchanged target summaries for the two far cases is exact. The tile contribution has projection rank 36 and raises W in expectation by four. A realized local perturbation need not have zero signed error. The explicit test sums across a full basis of the tile subspace.
+$$q=\{\log(\beta)/k-\log L(u)\}/u,\qquad L(u)=\operatorname{E}(1+2uZ^2)^{-1/2},\quad Z\sim N(0,1),$$
 
-The implementation diagonalizes the six target kernels on the grid using the unnormalized FFT of their first rows, and uses squared magnitudes of the orthonormal transform of each real field. Real-space sums over every translation are independently tested. The positive and negative spectral parts of the auxiliary error kernels use the same eigenbasis.
+over 7,801 log-spaced values of $u$ from $\exp(-18)$ to $\exp(60)$. This choice precedes the data. The implementation uses the exponentially scaled modified Bessel function of the second kind at $1/(8u)$, divided by $\sqrt{4\pi u}$. The independent replay integrates over the normal density and searches around the continuous optimum.
 
-### Calibration
+With $z=\log(2/\beta)$ the sample radius is $2S(\sqrt{z/m}+z/m)/\sqrt q$. Add both radii and the drift allowance. Intersect across widths and with the nonnegative axis. Each method stands alone. Combining nominal 95% procedures after inspection would need an extra allocation of error. An empty interval counts as a miss with zero length. Simulation rows within a draw share randomness.
 
-- **Paired signed.** Each form has two events, one for the sampling scale and one for the mean. For two widths and two samples set beta = .05/8 per event. With k = floor(m/2), S² is the mean squared half-difference across disjoint pairs. Let L(u) be the expectation of (1 + 2u Z²) raised to power −1/2 for standard normal Z. Use the largest q = [log(beta)/k − log L(u)]/u among 7,801 log-spaced u values from exp(−18) to exp(60), with no dependence on data. The radius is 2S [sqrt(z/m) + z/m]/sqrt(q), z = log(2/beta). Add both radii and the drift. The Laplace integral uses a scaled Bessel K function and is checked against quadrature. The finite positive grid suffices for the recorded sample sizes. The code stops if the maximum is nonpositive.
-- **Positive split.** Invert the positive-form Chernoff bound using the two roots of x − 1 − log x = 2 log(2K/.05)/m, K = 10. The four source forms and six target slots include a conservative duplicate of width two. Reverse interval endpoints for negative coefficients. Add source, target and drift intervals.
-- **Source only.** An exact chi-square interval uses the mean of archive W and m degrees of freedom. This comparator ignores target summaries and makes no drift adjustment. It covers the target variance under the stable law. It serves as a falsifier under local change.
-- **Reporting.** Each nominal method stands alone. Intersect with the nonnegative axis. The first report uses only the first width with the same simultaneous allocation. The all report uses the maximum lower and minimum upper endpoints across widths. Length is zero for an empty intersection, which counts as a failure. The reported shortfall is the extra common radius needed to include the known target.
+## 2. Table 1
 
-At m = 128 in the stable model, mean lengths were 3.976 paired, 6.437 positive and 1.011 source only. At m = 512 they were 1.396, 3.947 and 0.493. Source only covered 94.95% and 95.75% in the stable model. With an ignored common shock, paired coverage fell to 4.65% and 0%. A wide interval can hide a wrong transfer premise, as illustrated by positive split at 128.
+Use 2,000 repetitions on a 12 by 12 periodic unit grid, 512 fields per sample and base widths 1 and 2. Both samples have independent site noise of variance 0.5 and an independent field-wide shift of variance 1.5/144. Only the target changes. The archive comparison uses the exact chi-square pivot for its 512 squared totals and presumes equal target and archive variances.
 
-## 2. Irregular Gaussian simulation
+| Target | True variance | Signed allowance | Archive hits | Signed hits | Mean lengths, archive and signed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stable | 2 | 0 | 1,915 | 2,000 | 0.493 and 1.396 |
+| Independent unit shocks on 2 by 2 tiles | 6 | 0 | 0 | 2,000 | 0.493 and 2.360 |
+| Common shock, ignored | 5 | 0 | 0 | 0 | 0.493 and 1.396 |
+| Common shock, allowed | 5 | 3 | 0 | 2,000 | 0.493 and 5.696 |
 
-Use the 48 observed centres but no observed economic rates to set covariance. Fix the two laws, white noise and the separable exponential model with unit diagonal and off-diagonal 0.5 exp[−(u + v)/900]. This is a planar covariance with a diagonal component. There is no wrap-around for these distances. Each of the 1,500 draws uses 512 target fields and 96 or 512 auxiliary fields. Both populations have the same covariance. PCG64 seed 26122603 generates batches of 25, first the archive then target, sharing Gaussian innovations across the two laws.
+The tile shock changes the variance by four. Both expected signed corrections remain unchanged. The additional common shock has variance 3/144 per site and adds three to the target while leaving every integer-width release unchanged. The last two rows reuse the stable target readings exactly. Their length ratio is 4.080. Zero allowance violates the signed assumption in this case. These two choices do not establish a minimum sufficient allowance.
 
-Six widths are evaluated simultaneously. For the absolute method the event for 2,256 positive forms has 2.5% error probability. For each unordered pair use the auxiliary observations of squared sums and differences. Divide mean squares by the larger and smaller roots to get lower and upper variance limits. Polarization divides the interval difference by four. Sum the larger absolute endpoint over ordered remote pairs, divide by 48 and take the running minimum. For the signed method compute the auxiliary paired radius at each width with beta = .025/12. Both methods use the paired target radius with the same beta. The deliberate omission procedure retains only that target radius, treating the auxiliary mean as exact.
+The stream is NumPy PCG64 seeded with 260326, in batches of 20. To retain the exact reported draws, the generator first consumes $2000\times128\times(2\times145+36)$ standard normals, the offset of the 512-field design in the original sequence. No trials are selected by their outcomes. Each batch draws the archive noise and shift, target noise and shift, then 36 tile shocks per target field. The FFT uses the orthonormal transform of each field and the unnormalized transform of the first kernel row. The independent replay enumerates all translated sums by cumulative summation.
 
-![Comparison at 48 locations](../results/irregular.png)
+The standard error of 95.75% coverage is 0.45 percentage points. For zero observed misses in $B$ independent trials the one-sided 95% upper binomial limit on the cell failure probability is $1-0.05^{1/B}$, or 0.15% at 2,000 trials and 0.20% at 1,500.
 
-The all-width tail envelope covered every time, including in the white-noise case where the true tail was zero. In that case the average bound beyond 1,600 km was 18.21 at 96 auxiliary fields and 6.70 at 512. Under exponential decay it was 18.27 and 6.82, against 0.403. This is evidence of conservatism in this particular pairwise construction. It does not show that absolute tails cannot be estimated more efficiently by other methods.
+## 3. Irregular layouts and the state experiment
 
-At 96 auxiliary fields the omitted-radius procedure gave 9.80% coverage and 2.20% empty intersections under decay. At 512 the corresponding numbers were 23.13% and 0.067%. All paired and absolute intervals covered in the simulation. The largest possible Monte Carlo standard errors for empirical proportions are 1.30 and 1.12 percentage points at 1,500 and 2,000 draws. For zero observed misses the one-sided 95% binomial upper limit on the cell failure probability is 1 − (0.05)^(1/B), approximately 0.20% and 0.15%. These limits describe the simulated cells alone.
+The projected coordinates and sampling rules are in the [data notes](../data/SOURCES.md). Use $H=12000$ km and six base widths of 50, 100, 200, 400, 800 and 1,600 km. Their triples give 13 distinct widths.
 
-## 3. Recorded blocks
+For the identification criterion, take the normalized indicator of rows 1, 3, 5 and so on, excluding the CSV header. Scale each column $K_bx$ to integers using the printed coordinate decimals. For the matrix $A$ of those columns, let $B$ append a column of ones. The squared witness is $\det(B^\top B)/(2n\det(A^\top A))$. Fraction-free elimination certifies strictly positive determinants and the following rational bounds before any rounding.
 
-[Source notes](../data/SOURCES.md) give the exact releases. The weather analysis keeps a station if at least 216 of the 240 training pairs have both variables in both years. Exclude codes −9999, nonblank quality flags, measurement flag E and negative precipitation. Preserve other measurement flags that pass those rules. Convert temperatures to °C and total rain to square root of mm before differencing within each calendar month of the year pair and dividing by sqrt(2). Missing matched inputs contribute zero. This defines the observed-network target. Unobserved complete-field values are never imputed. State scores are plain first differences of seasonally adjusted percentage levels.
+| Layout | Sites | Lower endpoint | Upper endpoint |
+| --- | ---: | ---: | ---: |
+| NOAA stations | 1,092 | 0.02299 | 0.02300 |
+| State centres | 48 | 0.02892 | 0.02893 |
 
-| Panel | Training | Mask pool | Earlier calibration | Later records |
-|---|---|---|---|---|
-| NOAA | 1941–1980 | 1981–2020 | 1981–2000 | 2001–2020 |
-| BLS | 1977–2004 | 2005–2024 | 2005–2014 | 2015–2024 |
+These bounds concern the chosen direction. Only the lower endpoint carries over to the maximum over directions. The integer test in [checks.py](../tests/checks.py) also enumerates every origin for an irregular five-site example and checks both the four-width identity and the effect of rounding.
 
-Every block contains twelve vectors. Its empirical covariance is their average outer product, equivalently the covariance obtained by drawing a vector uniformly and multiplying by an independent fair sign. For each channel compute W as the average of squared site sums divided by n. The absolute tail averages pair products before taking their absolute values. The scaled algorithm sees only block mean Q at the required widths. Base sides range from 50 to 1,600 km by doubling. Set L equal to the sum of Q at 300, 1,200 and 4,800 km, floored at 1e−10. For the unscaled control use one throughout.
+For the simulation only the 48 locations enter. Draw 96 archive and 512 target fields per trial, with the same covariance in both samples. With coordinate separations $u,v$ in km, the off-diagonal entries are $0.5\exp(-(u+v)/900)$ and the diagonal is one. The true variance is 5.489015. Use PCG64 seed 26122603, batches of 25, independent standard normals for archive then target, and a lower Cholesky factor. The same 1,500 trials feed all three methods.
 
-Fit the training mean and population standard deviation of (W − T)/L and training mean of the tail divided by L at each width. Floor scale estimates at 1e−10. Multiply all three by the current L. The score is the largest of the absolute standardized signed residuals and upper tail ratios across the six widths and all channels of the panel. The separate direct method fits W/L by its training mean and standard deviation and uses its own maximum across channels. Combining separately calibrated procedures after observation would require additional control.
+For the absolute procedure, allocate 0.025 to the 2,256 archive variances of site sums and differences. Divide each mean square by the two Chernoff roots as in the paper. Difference the two intervals and divide by four. Sum the larger absolute endpoint over ordered remote pairs, divide by 48 and take the running minimum. Add this bound divided by $D_s$ to the target radius. At 1,600 km the average upper bound is 18.271 against a true tail of 0.403. The independent replay uses raw squared pair sums and differences and both real branches of Lambert W.
 
-The masking audit computes the 95% cutoff as the maximum of the other 19 scores for each hypothetical hidden block. The chronological comparison uses the maximum of the first ten scores for a nominal 90% rule applied to the final ten. A joint hit in counts.csv means all absolute tails and all signed errors passed. A joint hit in intervals.csv means the intersection contains a particular channel benchmark. These are distinct events.
+| Procedure | Hits | Empty | Mean length | Monte Carlo SE of length |
+| --- | ---: | ---: | ---: | ---: |
+| Absolute envelope | 1,500 | 0 | 40.514 | 0.029 |
+| Signed correction | 1,500 | 0 | 5.701 | 0.011 |
+| Signed correction without archive radius | 147 | 33 | 0.184 | 0.001 |
 
-![Signed block reconstruction](../results/chronology.png)
+Both nominal intervals were conservative here. Omitting the archive radius holds the archive estimate fixed inside each interval despite its sampling error. This diagnostic has no coverage guarantee.
 
-The scaled mask failure was 1999–2000 for weather and 2005 for unemployment. The temperature interval was empty. The precipitation upper endpoint missed by 3.61. The unemployment interval was empty. Both panels attained 19/20 joint hits, as implied by the rank count with a unique maximum. The scaled signed and combined intervals had identical endpoints. For chronological tests all scaled bounds passed. Unscaled unemployment failed in 2020. That empty intersection has length zero and makes an aggregate unscaled length comparison misleading.
+## 4. Historical reconstruction
 
-The chronology benchmark for 2020 was 23,393,246 / 57,600 in squared percentage points. April contributed about 89.4% of it. Median length divided by the benchmark across all ten unemployment years was 19.36% for signed and 106.96% for direct. Excluding 2020 changed the ratio of summed lengths to summed benchmarks to 16.99% for signed and 93.86% for direct. January shares a raw level with the preceding calendar year. Only the transformed months are disjoint.
+Within each block average $W$, $T_{1600}$ and $L=Q_{300}+Q_{1200}+Q_{4800}$ over twelve monthly scores. The training coefficient is the mean of $(W-T_{1600})/L$. Add that coefficient times the current $L$ to $T_{1600}$. Every $L$ exceeds the numerical floor of $10^{-10}$. No prediction is fitted on the test blocks.
 
-## 4. Verification and limits
+| Panel | Training | Intervening blocks omitted | Evaluation |
+| --- | --- | --- | --- |
+| NOAA | 1941–1980 | 1981–2000 | 2001–2020 |
+| BLS | 1977–2004 | 2005–2014 | 2015–2024 |
 
-The checks compare the FFT with brute-force moving squares, test tile and common-shock identities, integrate the product-normal transform, check a negative perfect correlation, test the zero-variance branch, enumerate tied scores and reproduce the hit and length summaries from the compressed draws. The second raw-data implementation checks the 48 state rows, all 1,092 station rows, 768 channel-by-scale records, 40 bivariate checks, 120 calibration records and 720 intervals. It uses integer tenths of a percentage point, a separate coordinate projection calculation, upper-triangle contractions and a piecewise response formula. All categorical events agreed in the reference run.
+The temperature block label is the second year of each disjoint pair. State blocks are labelled by calendar year. Each panel contributes ten test blocks. The error percentage is 100 times the sum of absolute reconstruction errors divided by the sum of observed $W$ over the same blocks.
 
-For the 1,600 km matrix diagnostic the observed cross moment averaged over the last twenty weather blocks was −52.63 and the estimate was −57.73. Matrix entries use their original units. The reported Frobenius diagnostic changes with the units of the two channels. This check is separate from diagonal interval coverage.
+| Panel | Uncorrected | Corrected |
+| --- | ---: | ---: |
+| Temperature | 1.39% | 2.08% |
+| State unemployment | 6.32% | 2.24% |
+| State unemployment excluding 2020 | 5.62% | 1.90% |
 
-The first development attempt caught and corrected a factor-of-two error in the Bessel argument before the simulation ran. The unemployment import also initially used the wrong series-key length. The released scripts include both repairs and independent checks. No failed draw was dropped.
+The final row is an exploratory sensitivity check with the same training coefficient. The year 2020 accounts for 99.41% of the full unemployment denominator. The estimates concern recorded second moments. No independence, stationarity or future coverage conclusion follows from this comparison.
 
-The data experiments do not establish Gaussian replication, exchangeability of future dates, a covariance range or drift stability. They do establish exactly what the recorded window summaries recover under the stated masking and chronological protocols.
+## 5. Reproduction checks
+
+Run the [commands in the README](../README.md). The default run checks input hashes, every summary against its draw file, exact layout witnesses, singular and boundary cases, and all 88 historical blocks against a second raw-data implementation. That implementation uses integer tenths of a percentage point, a tangent-plane calculation for the map projection and separate diagonal and unordered-pair contractions. The optional full audit recomputes both endpoints of every interval and every hit and empty indicator. Small numerical differences across BLAS libraries are possible. The printed results are checked at their stated precision.

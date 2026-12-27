@@ -1,6 +1,6 @@
 # US Historical Climatology Network
 
-Use the archived files to reproduce the experiment. The latest links change with time. The raw archives in this directory identify release 2.5.5.20261225 and were retrieved on 26 December 2026. The [field receipt](../legacy/spatial/field.receipt) records the digests used by both programs.
+Use the archived files to reproduce the experiment. The latest links change with time. The raw archives in this directory identify release 2.5.5.20261225 and were retrieved on 26 December 2026. The [input manifest](../SHA256DATA) identifies the files used by both data readers.
 
 | Local file | Source |
 |---|---|
@@ -11,7 +11,7 @@ Use the archived files to reproduce the experiment. The latest links change with
 
 Menne, M. J. and Williams, C. N., Jr. (2012). United States Historical Climatology Network, version 2.5.5.20261225. NOAA National Centers for Environmental Information. [Dataset DOI](https://doi.org/10.7289/V56W98B4). See also Menne, Williams and Vose (2009), The United States Historical Climatology Network monthly temperature data, version 2, Bulletin of the American Meteorological Society 90, [article DOI](https://doi.org/10.1175/2008BAMS2613.1).
 
-This is a fixed vintage of the NOAA raw product. Raw records still reflect database construction and quality processing. The study compares paired-month amounts at observed sites. Recording gaps enter through fixed zero contribution weights. It makes no claim to recover an unobserved, complete national field. The independent audit reports the undefined I and dot measurement flags and distinguishes them from the quality flag.
+Use monthly mean temperature in degrees Celsius. The precipitation file fixes the original joint availability mask. For both variables discard missing code −9999, nonblank quality flags and measurement flag E. Also discard negative precipitation. Within each consecutive pair of years starting in 1941, retain a station-month only when both variables are valid in both years. Keep stations with at least 216 of the 240 such pairs in 1941–1980. This gives 1,092 stations. Subtract the first temperature from the second and divide by the square root of two. A missing pair contributes zero to the fixed network sum. The target concerns the observed network.
 
 ## Unemployment and state locations
 

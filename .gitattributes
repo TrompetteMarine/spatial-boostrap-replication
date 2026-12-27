@@ -1,7 +1,5 @@
 data/** -text
 *.gz -text
-*.png -text
-*.pdf -text
 *.py text eol=lf
 *.md text eol=lf
 *.csv text eol=lf

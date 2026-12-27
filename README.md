@@ -1,40 +1,32 @@
-# Learning the bias of spatial bootstrap variances from auxiliary fields
+# Estimating the Variance of a Spatial Sum from Bootstrap Summaries
 
-This is the replication repository for iteration I003. Start with the [four-page computational report](results/Sensor_Bootstrap_I003_Report.pdf) and the [research and reproduction notes](docs/report.md). Data, programs, per-draw records, summary tables and figures are included. The two latest simulation designs distinguish the price of learning a covariance tail from the cost of a change that the window release cannot reveal.
-
-![Coverage and length at irregular state locations](results/irregular.png)
+This repository reproduces the numerical results in the paper. It includes the inputs, the two simulation designs, the historical reconstructions and independent checks. The [computational report](docs/report.md) gives the assumptions, seeds and calculations. The [data notes](data/SOURCES.md) identify the exact NOAA, BLS and Census releases.
 
 ## Reproduce
 
-Use Python 3.12 with assertions enabled. The tested versions are in [requirements.txt](requirements.txt). The calculations run locally without network access after dependencies are installed. Run these commands from the repository root in an isolated environment.
+From the repository root, use Python 3.12 with assertions enabled.
 
-```bash
+```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python reproduce.py
 ```
 
-The runner verifies every input digest, writes the current results into `results/`, checks the simulation summaries and independently reconstructs the historical results. It sets numerical library threads to one. Expect small floating-point differences between BLAS or platform versions. Record output in a fresh clone to preserve the supplied reference files.
+All calculations run offline after installation. The default command validates the input hashes, regenerates the seven files in `results/`, checks the published numbers and interval identities, reads the original panels a second way and verifies both layout witnesses by exact arithmetic.
 
-| Command | Purpose |
-|---|---|
-| `python reproduce.py --check` | Check supplied outputs, analytical special cases, rank ties and both raw-to-result historical audits |
-| `python reproduce.py` | Regenerate all current tables, figures, report and checks |
-| `python legacy/run.py` | Regenerate earlier spatial, partition and multiscale diagnostics including 1,200 original panels |
-| `python reproduce.py --legacy` | Run both suites |
+| Command | What it does |
+| --- | --- |
+| `python reproduce.py --check` | Check the supplied files without regenerating them. |
+| `python reproduce.py --audit` | Regenerate all outputs and independently recompute all 20,500 intervals. |
+| `python reproduce.py --check --audit` | Run the full audit against the archived outputs without overwriting them. |
 
-The historical observations use a frozen NOAA, BLS and Census vintage. See [source files and definitions](data/SOURCES.md). The independent implementation in [tests/independent.py](tests/independent.py) parses the primary data again. Audit outputs are created under `results/independent/`.
+## Locate a result
 
-## Results by question
+| Paper | Evidence | Implementation |
+| --- | --- | --- |
+| Identification and the four-width example | [Station coordinates](results/network.csv) and [state coordinates](results/states.csv) | [Exact layout calculation](src/layout.py) and [identity tests](tests/checks.py) |
+| Table 1 and irregular simulation | [Coverage and length](results/simulations.csv), [grid draws](results/grid_draws.csv.gz) and [state draws](results/irregular_draws.csv.gz) | [Interval methods](src/methods.py), [simulations](src/simulate.py) and [independent replay](tests/replay.py) |
+| Temperature and unemployment | [Block moments](results/blocks.csv) and [relative errors](results/historical.csv) | [Data construction](src/panels.py) and [independent extraction](tests/raw_panels.py) |
 
-| Question | Method and outputs |
-|---|---|
-| What is the effect of local versus common shocks? | [Grid code](src/gaussian.py), [summaries](results/gaussian.csv), [paired draws](results/draws.csv.gz) |
-| What if a learned correction is treated as exact? | [Irregular code](src/irregular.py), [summaries](results/irregular.csv), [paired draws](results/irregular_draws.csv.gz) |
-| What happens to recorded blocks? | [Reconstruction](src/history.py), [block moments](results/moments.csv), [scores](results/rank.csv), [intervals](results/intervals.csv), [summaries](results/historical.csv) |
-| Where do the paper exhibits come from? | [Figure and table code](src/figures.py), [table rows](results/intervalrows.tex), [vector figure](results/chronology.pdf), [sensitivity](results/decomposition.csv) |
-| How can I rebuild the complete computational report? | [Report generator](src/report.py), [detailed methods](docs/report.md) |
-| What were the earlier experiments? | [Historical suites and protocols](legacy/README.md) |
-
-Date-based performance is descriptive. Simultaneous random-mask coverage concerns a block's sign-symmetrized covariance, a different object from a process variance. The results are methodological and do not support financial decisions.
+The historical calculations reconstruct observed second moments. Only the simulated experiments have a known population variance. Monte Carlo percentages refer to the displayed designs.
