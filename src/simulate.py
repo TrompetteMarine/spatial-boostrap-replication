@@ -19,7 +19,7 @@ def record(scenario, method, truth, start, lo, hi, **extra):
             hit=(lo <= truth) & (truth <= hi),
             length=np.maximum(0, hi - lo),
             empty=lo > hi,
-            **extra
+            **extra,
         )
     )
 
@@ -74,9 +74,9 @@ def grid(out):
     rows = []
 
     def sample():
-        return rng.normal(size=(20, m, 12, 12)) * np.sqrt(0.5) + rng.normal(
-            size=(20, m, 1, 1)
-        ) * (np.sqrt(1.5) / 12)
+        return rng.normal(size=(20, m, 12, 12)) * np.sqrt(0.5) + rng.normal(size=(20, m, 1, 1)) * (
+            np.sqrt(1.5) / 12
+        )
 
     for start in range(0, 2000, 20):
         x = sample()

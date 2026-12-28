@@ -2,15 +2,15 @@
 
 **Estimating the Variance of a Spatial Sum from Bootstrap Summaries**
 
-The target is the variance of the site sum divided by the square root of the number of sites. For a centred field the mean of its squared normalized total $W$ equals this target. Each target replicate supplies moving-square variances $Q_b$. Each independent auxiliary replicate supplies the complete field, hence both $W$ and $Q_b$.
+The target is $\operatorname{Var}((\sum_i X_i)/\sqrt{n})$. For a centred field the mean of its squared normalized total $W$ equals this target. Each target replicate supplies moving-square variances $Q_b$. Each independent auxiliary replicate supplies the complete field, hence both $W$ and $Q_b$.
 
-See the separate reports on [transfer rates](rates.md), [population intervals and Table 1](moments.md) and [target audits](audit.md).
+See the separate reports on [real releases](releases.md), [transfer rates](rates.md), [population intervals and Table 1](moments.md) and [target audits](audit.md).
 
 ## 1. Estimation and intervals
 
 For base width $s$ on the square torus of side $H$, set $D_s=1-25(s/H)^2$ and $T_s=(Q_s/2-4Q_{2s}+4.5Q_{3s})/D_s$. The signed estimate adds the auxiliary mean of $W-T_s$ to the target mean of $T_s$. Its drift allowance bounds the absolute difference between the two populations’ expected corrections.
 
-For $J$ widths, each scalar sample and scale receives two failure probabilities of $\beta=0.05/(4J)$. With $k=\lfloor m/2\rfloor$, form $S^2$ by averaging the squared half-differences of adjacent disjoint pairs. Every observation contributes to the sample mean. Choose the largest positive
+For the Gaussian experiments with $J$ widths, each scalar sample and scale receives two failure probabilities of $\beta=0.05/(4J)$. With $k=\lfloor m/2\rfloor$, form $S^2$ by averaging the squared half-differences of adjacent disjoint pairs. Every observation contributes to the sample mean. Choose the largest positive
 
 $$q=\{\log(\beta)/k-\log L(u)\}/u,\qquad L(u)=\operatorname{E}(1+2uZ^2)^{-1/2},\quad Z\sim N(0,1),$$
 
@@ -50,7 +50,7 @@ These bounds concern the chosen direction. Only the lower endpoint carries over 
 
 For the simulation only the 48 locations enter. Draw 96 archive and 512 target fields per trial, with the same covariance in both samples. With coordinate separations $u,v$ in km, the off-diagonal entries are $0.5\exp(-(u+v)/900)$ and the diagonal is one. The true variance is 5.489015. Use PCG64 seed 26122603, batches of 25, independent standard normals for archive then target, and a lower Cholesky factor. The same 1,500 trials feed all three methods.
 
-For the absolute procedure, allocate 0.025 to the 2,256 archive variances of site sums and differences. Divide each mean square by the two Chernoff roots as in the paper. Difference the two intervals and divide by four. Sum the larger absolute endpoint over ordered remote pairs, divide by 48 and take the running minimum. Add this bound divided by $D_s$ to the target radius. At 1,600 km the average upper bound is 18.271 against a true tail of 0.403. The independent replay uses raw squared pair sums and differences and both real branches of Lambert W.
+For the absolute procedure, allocate 0.025 to the 2,256 archive variances of site sums and differences. For an archive of size $m$ the implementation divides each mean square by the two positive roots of $r-1-\log r=2\log(2/\eta)/m$ with $\eta=0.025/2256$. These conservative chi-square tail bounds implement the pair intervals allowed in the paper. Difference the two intervals and divide by four. Sum the larger absolute endpoint over ordered remote pairs, divide by 48 and take the running minimum. Add this bound divided by $D_s$ to the target radius. At 1,600 km the average upper bound is 18.271 against a true tail of 0.403. The independent replay uses raw squared pair sums and differences and both real branches of Lambert W.
 
 | Procedure | Hits | Empty | Mean length | Monte Carlo SE of length |
 | --- | ---: | ---: | ---: | ---: |

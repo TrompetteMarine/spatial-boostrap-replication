@@ -4,11 +4,10 @@ import csv
 from functools import lru_cache
 
 import numpy as np
-from scipy.optimize import brentq
-from scipy.special import fdtr, gammainc
-from scipy.spatial.distance import pdist, squareform
-
 import raw_panels
+from scipy.optimize import brentq
+from scipy.spatial.distance import pdist, squareform
+from scipy.special import fdtr, gammainc
 
 
 def fields(loader, denominator):
@@ -35,17 +34,20 @@ def fields(loader, denominator):
     area = np.prod(4800 - d * 1600, axis=0)
     assert np.max(d) < 3
     overlap = squareform(area) + 4800**2 * np.eye(n)
-    q = np.sum((integer @ overlap) * integer, axis=1) / (
-        denominator * n * 4800**2
-    ) - (4 / 10) ** 2 * w
+    q = (
+        np.sum((integer @ overlap) * integer, axis=1) / (denominator * n * 4800**2)
+        - (4 / 10) ** 2 * w
+    )
     return np.repeat(years, 12), w, t, q, x, weight
 
 
 @lru_cache(None)
 def critical(k, alpha=0.05):
     """Invert the regularized lower incomplete gamma function by bracketing."""
+
     def solve(p):
         return brentq(lambda x: gammainc(k / 2, x / 2) - p, 0.0, 25 * k, xtol=1e-14)
+
     return solve(alpha / 2), solve(1 - alpha / 2)
 
 
@@ -96,6 +98,7 @@ def replacement_bounds(squares):
     x = np.sort(squares)[::-1] / np.sum(squares)
     a, b = np.divide(critical(n), n)
     assert a < x[0] < b < 2 * x[0]
+
     # Two or more April 2020 draws must miss. Condition on zero or one.
     def chernoff(t, draws, threshold):
         return np.mean(np.exp(t * x[1:])) ** draws * np.exp(-t * threshold)
@@ -121,14 +124,17 @@ def blocks(label, w):
         a, b = critical(k)
         hit = (a * w.mean() <= values) & (values <= b * w.mean())
         lengths = values * (1 / a - 1 / b)
-        yield (label, k), dict(
-            blocks=m,
-            subsets=len(values),
-            hits=int(hit.sum()),
-            coverage=hit.mean(),
-            mean_length=lengths.mean(),
-            relative_length=lengths.mean() / w.mean(),
-            median_length=np.median(lengths),
+        yield (
+            (label, k),
+            dict(
+                blocks=m,
+                subsets=len(values),
+                hits=int(hit.sum()),
+                coverage=hit.mean(),
+                mean_length=lengths.mean(),
+                relative_length=lengths.mean() / w.mean(),
+                median_length=np.median(lengths),
+            ),
         )
 
 
@@ -208,13 +214,16 @@ def priority(label, dates, w, caps):
     for k in range(n + 1):
         lower = w[order[:k]].sum() / n
         width = caps[order[k:]].sum() / n
-        yield (label, k), dict(
-            added=dates[order[k - 1]] if k else "none",
-            lower=lower,
-            upper=lower + width,
-            length=width,
-            relative_length=width / w.mean(),
-            uniform_mean_length=caps.mean() * ((n - k) / n),
+        yield (
+            (label, k),
+            dict(
+                added=dates[order[k - 1]] if k else "none",
+                lower=lower,
+                upper=lower + width,
+                length=width,
+                relative_length=width / w.mean(),
+                uniform_mean_length=caps.mean() * ((n - k) / n),
+            ),
         )
 
 
@@ -239,8 +248,8 @@ def drift_draws(seed, law, scores, weight, w, t):
     window = np.empty_like(squares)
     for start in range(0, 4000, 50):
         a = rng.standard_normal((50 * m, len(linear)))
-        squares[start:start + 50] = np.square(a @ linear).reshape(50, m)
-        window[start:start + 50] = ((a @ quadratic) * a).sum(1).reshape(50, m)
+        squares[start : start + 50] = np.square(a @ linear).reshape(50, m)
+        window[start : start + 50] = ((a @ quadratic) * a).sum(1).reshape(50, m)
     return squares, window
 
 
@@ -273,13 +282,25 @@ def drift_rows(i, law, sizes, x, weight, w, t, train, test):
         total = radius + upper
         recycled = np.minimum(2 * total, center + total)
         assert np.all(recycled >= 2 * half - 1e-8)
-        yield k, dict(
-            n=len(w[test]), archive=len(w[train]), theta=theta, z=z, drift=d,
-            runs=len(gap), joint_hits=int(event.sum()), upper_hits=int((upper >= d).sum()),
-            mean_upper=upper.mean(), mean_excess=gap.mean(),
-            se_excess=gap.std(ddof=1) / np.sqrt(len(gap)), median_upper=np.median(upper),
-            mean_radius_z=radius.mean(), mean_pivot_length=2 * half.mean(),
-            mean_recycled_length=recycled.mean(),
+        yield (
+            k,
+            dict(
+                n=len(w[test]),
+                archive=len(w[train]),
+                theta=theta,
+                z=z,
+                drift=d,
+                runs=len(gap),
+                joint_hits=int(event.sum()),
+                upper_hits=int((upper >= d).sum()),
+                mean_upper=upper.mean(),
+                mean_excess=gap.mean(),
+                se_excess=gap.std(ddof=1) / np.sqrt(len(gap)),
+                median_upper=np.median(upper),
+                mean_radius_z=radius.mean(),
+                mean_pivot_length=2 * half.mean(),
+                mean_recycled_length=recycled.mean(),
+            ),
         )
 
 
@@ -300,7 +321,10 @@ def check_rows(out, filename, reference, law=None):
                 assert int(row[column]) == value, (key, column, value, row[column])
             else:
                 np.testing.assert_allclose(
-                    float(row[column]), value, atol=1e-10, rtol=2e-10,
+                    float(row[column]),
+                    value,
+                    atol=1e-10,
+                    rtol=2e-10,
                     err_msg=f"{key} {column}",
                 )
     assert seen == reference.keys()
@@ -318,7 +342,7 @@ def run(out):
         train = years <= cut
         correction = np.mean((w - t)[train])
         test = years >= (2002 if name == "NOAA" else 2015)
-        for label in ([name] if name == "NOAA" else [name, "BLS_ex2020"]):
+        for label in [name] if name == "NOAA" else [name, "BLS_ex2020"]:
             use = test & (years != 2020) if label == "BLS_ex2020" else test
             y = w[use]
             n = len(y)
@@ -337,8 +361,11 @@ def run(out):
             for k, entry in summaries(y, sizes, 27012600 + index, "fixed", z):
                 bound = bounds[label, k]
                 entry.update(
-                    z=z, drift=abs(y.mean() - z), largest=dates[np.argmax(y)],
-                    priority_length=bound["length"], priority_lower=bound["lower"],
+                    z=z,
+                    drift=abs(y.mean() - z),
+                    largest=dates[np.argmax(y)],
+                    priority_length=bound["length"],
+                    priority_lower=bound["lower"],
                     priority_upper=bound["upper"],
                     priority_drift=max(bound["upper"] - z, z - bound["lower"]),
                 )

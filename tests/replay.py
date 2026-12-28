@@ -143,9 +143,7 @@ def irregular(out):
         # Work from squared sums and differences of the raw observations.
         plus = np.mean((x[:, :, i] + x[:, :, j]) ** 2, axis=1)
         minus = np.mean((x[:, :, i] - x[:, :, j]) ** 2, axis=1)
-        bound = (
-            np.maximum(np.abs(plus / high - minus / low), np.abs(plus / low - minus / high)) / 4
-        )
+        bound = np.maximum(np.abs(plus / high - minus / low), np.abs(plus / low - minus / high)) / 4
         upper = np.stack([2 * bound[:, u[i, j] > s].sum(1) / n for s in widths], axis=1)
         # With zero drift the row-wise sums decrease, so no running minimum is needed.
         assert (np.diff(upper, axis=1) <= 1e-10).all()
@@ -158,9 +156,7 @@ def irregular(out):
             ("omit_archive_radius", a + t, rt),
         ]:
             validate(df, label, start, np.maximum(0, (mean - r).max(1)), (mean + r).min(1))
-    print(
-        "PASS 4,500 state intervals via piecewise weights and raw pair differences", flush=True
-    )
+    print("PASS 4,500 state intervals via piecewise weights and raw pair differences", flush=True)
 
 
 def run(out):

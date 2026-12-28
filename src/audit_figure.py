@@ -16,8 +16,11 @@ GRAY = "#495e70"
 
 def read(out, key):
     with (out / f"audit_{key}.csv").open(newline="", encoding="utf-8") as file:
-        return {(r["panel"], int(r["k"])): r for r in csv.DictReader(file)
-                if r.get("law", "empirical") == "empirical" and int(r["k"]) % 12 == 0}
+        return {
+            (r["panel"], int(r["k"])): r
+            for r in csv.DictReader(file)
+            if r.get("law", "empirical") == "empirical" and int(r["k"]) % 12 == 0
+        }
 
 
 def check_region(row):
@@ -25,7 +28,7 @@ def check_region(row):
     # Both quantiles increase with k. Excluding the largest month fails the
     # lower cutoff from k=26. Including it fails the upper cutoff through k=80.
     def survival(k, x):
-        return exp(-x / 2) * fsum((x / 2)**j / factorial(j) for j in range(k // 2))
+        return exp(-x / 2) * fsum((x / 2) ** j / factorial(j) for j in range(k // 2))
 
     n, p = int(row["n"]), float(row["top_share"])
     assert survival(26, n * (1 - p)) > 0.975 and survival(80, n * p) < 0.025
@@ -41,20 +44,24 @@ def run(out):
         'viewBox="0 0 1120 452" role="img" aria-labelledby="title desc">',
         '<title id="title">Inclusion, coverage and relative length by audit size</title>',
         '<desc id="desc">The fixed BLS panel has zero inclusion for every audit size '
-        'from 26 to 80. Independent empirical draws have low coverage even at k = 120. '
-        'The priority bounds apply only to the fixed panels.</desc>',
+        "from 26 to 80. Independent empirical draws have low coverage even at k = 120. "
+        "The priority bounds apply only to the fixed panels.</desc>",
         '<rect width="1120" height="452" fill="white"/>',
         '<g font-family="DejaVu Sans, Arial, sans-serif" font-size="15">',
     ]
     add = svg.append
 
     def text(x, y, label, size=15, color=GRAY, anchor="start", bold=400):
-        add(f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{color}" '
-            f'text-anchor="{anchor}" font-weight="{bold}">{escape(label)}</text>')
+        add(
+            f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{color}" '
+            f'text-anchor="{anchor}" font-weight="{bold}">{escape(label)}</text>'
+        )
 
     def line(x1, y1, x2, y2, color="#dce4ea", width=1, dash="none"):
-        add(f'<path d="M{x1:g},{y1:g} L{x2:g},{y2:g}" stroke="{color}" '
-            f'stroke-width="{width}" stroke-dasharray="{dash}"/>')
+        add(
+            f'<path d="M{x1:g},{y1:g} L{x2:g},{y2:g}" stroke="{color}" '
+            f'stroke-width="{width}" stroke-dasharray="{dash}"/>'
+        )
 
     def marker(x, y, name):
         _, color, shape = SERIES[name]
@@ -93,8 +100,10 @@ def run(out):
         text(left - 40, 84, title, 20, INK, bold=700)
         text(left - 40, 108, subtitle)
         if j == 0:
-            add(f'<rect x="{x(26):.2f}" y="{top}" width="{x(80)-x(26):.2f}" '
-                f'height="{base-top}" fill="#fdf0e8"/>')
+            add(
+                f'<rect x="{x(26):.2f}" y="{top}" width="{x(80) - x(26):.2f}" '
+                f'height="{base - top}" fill="#fdf0e8"/>'
+            )
         for q in range(5):
             a = span * q / 4
             line(left, y(a), right, y(a), "#bbc8d3" if q == 0 else "#dce4ea")
@@ -107,7 +116,7 @@ def run(out):
             text(x(53), 261, "BLS inclusion", 15, "#9d3216", "middle", 700)
             text(x(53), 282, "0% at k = 26–80", 15, "#9d3216", "middle")
         if j == 1:
-            line(left, y(.95), right, y(.95), "#80909f", 1.6, "4 4")
+            line(left, y(0.95), right, y(0.95), "#80909f", 1.6, "4 4")
             text(right, 130, "95% Gaussian reference", 13, GRAY, "end")
 
         def plot(points, color, name=None):
@@ -117,23 +126,29 @@ def run(out):
                 points = sorted(points + [(x(26), y(0)), (x(80), y(0))])
             coords = " ".join(f"{a:.2f},{b:.2f}" for a, b in points)
             dash = ' stroke-dasharray="6 4"' if name is None else ""
-            add(f'<polyline points="{coords}" fill="none" stroke="{color}" '
-                f'stroke-linejoin="round" stroke-width="2.8"{dash}/>')
+            add(
+                f'<polyline points="{coords}" fill="none" stroke="{color}" '
+                f'stroke-linejoin="round" stroke-width="2.8"{dash}/>'
+            )
             if name:
                 for a, b in marked:
                     marker(a, b, name)
 
         if j == 2:
-            plot([(x(k), y(float(fixed["NOAA", k]["pivot_ratio"])))
-                  for k in range(12, 121, 12)], INK)
+            plot(
+                [(x(k), y(float(fixed["NOAA", k]["pivot_ratio"]))) for k in range(12, 121, 12)], INK
+            )
         for name, (_, color, _) in SERIES.items():
             points = []
             rows = models if j == 1 else fixed
             for (panel, k), row in sorted(rows.items()):
                 if panel != name:
                     continue
-                value = (float(row["priority_length"]) / float(row["theta"])
-                         if j == 2 else float(row["coverage"]))
+                value = (
+                    float(row["priority_length"]) / float(row["theta"])
+                    if j == 2
+                    else float(row["coverage"])
+                )
                 assert 12 <= k <= 120 and 0 <= value <= span
                 points.append((x(k), y(value)))
             plot(points, color, name)

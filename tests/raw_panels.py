@@ -243,9 +243,7 @@ def run():
             def error(c):
                 return (
                     100
-                    * math.fsum(
-                        abs(values[i][0] - values[i][1] - c * values[i][2]) for i in years
-                    )
+                    * math.fsum(abs(values[i][0] - values[i][1] - c * values[i][2]) for i in years)
                     / denom
                 )
 

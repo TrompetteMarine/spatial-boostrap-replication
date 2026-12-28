@@ -54,7 +54,7 @@ def verify(path, n, low, high):
     # for g. Multiplying by (g' x)^2 = 1/2 gives the squared witness.
     witness_sq = Fraction(determinant(gram), 2 * n * determinant([r[:-1] for r in gram[:-1]]))
     assert Fraction(low, 100000) ** 2 < witness_sq < Fraction(high, 100000) ** 2
-    print(f"{path.name}: {low/100000} < witness < {high/100000} ({math.sqrt(witness_sq):.11f})")
+    print(f"{path.name}: {low / 100000} < witness < {high / 100000} ({math.sqrt(witness_sq):.11f})")
 
 
 def run(out):

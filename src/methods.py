@@ -13,9 +13,7 @@ BASE = np.array([50, 100, 200, 400, 800, 1600])
 
 def geometry(frame):
     """Shortest coordinate separations for the two padded study layouts."""
-    u, v = (
-        np.abs(np.subtract.outer(frame[j].to_numpy(), frame[j].to_numpy())) for j in ("x", "y")
-    )
+    u, v = (np.abs(np.subtract.outer(frame[j].to_numpy(), frame[j].to_numpy())) for j in ("x", "y"))
     assert max(u.max(), v.max()) < SIDE / 2
     return u, v, np.maximum(u, v)
 
@@ -84,11 +82,7 @@ def envelope(x, distance, widths, drift, alpha=ALPHA):
     minus = np.maximum(0, diag - 2 * c[ii, jj])
     upper = np.maximum(abs(plus / b - minus / a), abs(plus / a - minus / b)) / 4
     tau = [2 * upper[distance[ii, jj] > s].sum() / n for s in widths]
-    if (
-        len(widths) != len(drift)
-        or np.any(np.diff(widths) < 0)
-        or np.any(np.asarray(drift) < 0)
-    ):
+    if len(widths) != len(drift) or np.any(np.diff(widths) < 0) or np.any(np.asarray(drift) < 0):
         raise ValueError("Supply a nonnegative bound for each sorted width.")
     return np.minimum.accumulate(np.asarray(tau) + drift)
 

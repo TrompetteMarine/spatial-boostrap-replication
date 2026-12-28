@@ -19,7 +19,7 @@ The following experiments answer different questions.
 | [Fixed panel](../results/audit_fixed.csv) | Recorded mean $\bar W_N$ | Uniform subset without replacement | How often a Gaussian interval contains this particular mean |
 | [Whole blocks](../results/audit_blocks.csv) | Same | Every subset of 12-field blocks | Sensitivity to clustering of the audit |
 | [Two sampling laws](../results/audit_models.csv) | $\theta=E W$ | New iid replicates at calibrated second moments | Population coverage under each specified law |
-| [Drift](../results/audit_drift.csv) | $d=|\theta-z|$ | Both samples redrawn | Joint coverage and cost of learning a signed allowance |
+| [Drift](../results/audit_drift.csv) | $d=\lvert\theta-z\rvert$ | Both samples redrawn | Joint coverage and cost of learning a signed allowance |
 | [Ranked audit](../results/audit_priority.csv) | Recorded mean $\bar W_N$ | None | Deterministic enclosure conditional on all released windows |
 
 The observed series may exhibit seasonality, changing distributions or serial dependence. None of these experiments estimates coverage for future calendar years.
@@ -75,7 +75,7 @@ At $k=120$ sampling with replacement is still random. Two or more April draws al
 
 ## 5. Does the audit learn drift?
 
-The target here is the signed correction in the paper at 1,600 km. Set $z=E_T T_{1600}+E_A(W-T_{1600})$ and $d=|\theta-z|$. The scaled reconstruction in [the historical report](report.md) has a different estimand. The true $(\theta,d)$ values from the matched second moments are approximately $(867.224,16.398)$ for NOAA, $(40.854,2.559)$ for BLS, and $(0.26753,0.00868)$ after excluding 2020.
+The target here is the signed correction in the paper at 1,600 km. Set $z=E_T T_{1600}+E_A(W-T_{1600})$ and $d=\lvert\theta-z\rvert$. The scaled reconstruction in [the historical report](report.md) has a different estimand. The true $(\theta,d)$ values from the matched second moments are approximately $(867.224,16.398)$ for NOAA, $(40.854,2.559)$ for BLS, and $(0.26753,0.00868)$ after excluding 2020.
 
 We redraw both samples 4,000 times for each law and panel, with the original archive and target counts. The first $k$ target replicates are audited. Split the failure budget equally. Let $[l,h]$ be the **97.5%** pivot and $[L,R]$ the band for $z$ obtained by adding the two paired intervals in Proposition 2, each with $\beta=0.00625$. Use
 

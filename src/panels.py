@@ -1,7 +1,7 @@
 """Data construction and retrospective reconstruction of block second moments."""
 
-from pathlib import Path
 import tarfile
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -15,9 +15,7 @@ def project(frame, lat, lon):
     """Lambert azimuthal equal-area coordinates, kilometres from 39 N, 96 W."""
     phi, lam = np.radians(frame[lat].to_numpy()), np.radians(frame[lon].to_numpy() + 96)
     a = np.radians(39.0)
-    k = 6371 * np.sqrt(
-        2 / (1 + np.sin(a) * np.sin(phi) + np.cos(a) * np.cos(phi) * np.cos(lam))
-    )
+    k = 6371 * np.sqrt(2 / (1 + np.sin(a) * np.sin(phi) + np.cos(a) * np.cos(phi) * np.cos(lam)))
     frame["x"] = k * np.cos(phi) * np.sin(lam)
     frame["y"] = k * (np.cos(a) * np.sin(phi) - np.sin(a) * np.cos(phi) * np.cos(lam))
     return frame
@@ -36,9 +34,7 @@ def unemployment():
         & raw.period.str.strip().isin(["M%02d" % j for j in range(1, 13)])
     ].copy()
     raw["ym"] = raw.year.astype(int) * 100 + raw.period.str.strip().str[1:].astype(int)
-    a = raw.pivot(index="ym", columns="series", values="value").loc[
-        197612:202412, states.series
-    ]
+    a = raw.pivot(index="ym", columns="series", values="value").loc[197612:202412, states.series]
     assert len(a) == 577 and a.iloc[0, 0].strip() == "7.1"
     scores = np.diff(a.to_numpy(float), axis=0).reshape(48, 12, 48)
     assert np.isfinite(scores).all()

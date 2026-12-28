@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this replication package and identify the commit used."
+title: "Estimating the Variance of a Spatial Sum from Bootstrap Summaries"
+type: software
+authors:
+  - family-names: Bontemps
+    given-names: Gabriel L.S.
+repository-code: "https://github.com/TrompetteMarine/spatial-boostrap-replication"
+keywords:
+  - spatial statistics
+  - bootstrap
+  - variance estimation
+  - replication

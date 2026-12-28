@@ -5,9 +5,8 @@ from math import sqrt
 
 import numpy as np
 import pandas as pd
-from scipy.spatial.distance import pdist, squareform
-
 import raw_panels
+from scipy.spatial.distance import pdist, squareform
 
 SIZES = (32, 128, 512, 2048, 8192)
 PANELS = ("NOAA", "BLS", "BLS_ex2020")
@@ -69,8 +68,7 @@ def exact_radius(x, m, law, count, budget):
 
 def op(triples):
     """Explicit singular values of symmetric score matrices."""
-    return np.linalg.svd(triples[:, [0, 1, 1, 2]].reshape(-1, 2, 2),
-                         compute_uv=False)[:, 0]
+    return np.linalg.svd(triples[:, [0, 1, 1, 2]].reshape(-1, 2, 2), compute_uv=False)[:, 0]
 
 
 def run(out):
@@ -107,7 +105,7 @@ def verify(out, sizes, suffix):
                 for m in sizes:
                     z = values.loc[(*k, m)]
                     match([z.theta, z.norm, z.g_fro, z.h_fro], [theta, norm, fg, fh])
-                    assert z.seed == 28122026 + 100*PANELS.index(name) + m
+                    assert z.seed == 28122026 + 100 * PANELS.index(name) + m
                     assert z.runs == 32768 and z.risk > 0 and z.se > 0
                     assert abs(z.target_error - z.archive_error) - 1e-9 <= z.risk
                     assert z.risk <= z.target_error + z.archive_error + 1e-9
@@ -115,17 +113,25 @@ def verify(out, sizes, suffix):
                         bound = (1 - 1 / m) ** (2 * m) / (1 + m ** (1 / 3))
                         assert z.risk + 5 * z.se >= bound, (k, m, "no-shock diagnostic")
                     if p == 1:
-                        length = 2 * sum(exact_radius(y, m, law, m, 0.025)
-                                         for y in (t[:, 0], w[:, 0] - t[:, 0]))
+                        length = 2 * sum(
+                            exact_radius(y, m, law, m, 0.025) for y in (t[:, 0], w[:, 0] - t[:, 0])
+                        )
                         match(z.length, length / theta)
-                        widths = sum(exact_radius(y, m, law, count, 0.05 / 3) for y, count in
-                                     ((t[:, 0], m), (w[:, 0] - t[:, 0], m), (w[:, 0], m // 2)))
-                        assert np.isfinite(z.drift_excess) and z.drift_excess >= widths / theta - 1e-8
+                        widths = sum(
+                            exact_radius(y, m, law, count, 0.05 / 3)
+                            for y, count in (
+                                (t[:, 0], m),
+                                (w[:, 0] - t[:, 0], m),
+                                (w[:, 0], m // 2),
+                            )
+                        )
+                        assert (
+                            np.isfinite(z.drift_excess) and z.drift_excess >= widths / theta - 1e-8
+                        )
                         for hit in (z.coverage, z.joint):
                             assert 0 <= hit <= 1
                             match(hit, round(hit * z.runs) / z.runs)
-                            if hit < .95 - 4 * sqrt(.95 * .05 / z.runs):
-                                print("Coverage flag:", k, m, hit)
+                            assert hit >= 0.95 - 4 * sqrt(0.95 * 0.05 / z.runs), (k, m, hit)
                     else:
                         assert z[["length", "coverage", "drift_excess", "joint"]].isna().all()
                     errors.append(z.risk)
@@ -134,8 +140,26 @@ def verify(out, sizes, suffix):
                 design = np.column_stack([np.ones(len(sizes)), np.log(sizes)])
                 weights = np.linalg.pinv(design)[1]
                 row = slopes.loc[k]
-                match([row.slope, row.se, row.ratio],
-                      [weights @ np.log(errors), np.linalg.norm(weights * ses / errors),
-                       errors[-1] / errors[0]])
-    print("PASS 120 rate cells and 24 slopes, including raw rows, kernels, "
-          "operator errors on fixtures, scalar radii and slope uncertainty")
+                match(
+                    [row.slope, row.se, row.ratio],
+                    [
+                        weights @ np.log(errors),
+                        np.linalg.norm(weights * ses / errors),
+                        errors[-1] / errors[0],
+                    ],
+                )
+    # Compare against the manuscript separately from the internal regression checks.
+    benchmark = {
+        "": ((-0.501, -0.496, -0.498), (-0.318, -0.419, -0.345)),
+        "_extended": ((-0.500, -0.500, -0.501), (-0.330, -0.382, -0.332)),
+    }
+    for i, law in enumerate(("rows", "rare")):
+        for name, reported in zip(PANELS, benchmark[suffix][i], strict=True):
+            actual = slopes.loc[(name, law, 1600, 1)]
+            assert round(actual.slope, 3) == reported
+            if name == "BLS" and law == "rare" and suffix:
+                assert round(actual.se, 3) == 0.006
+    print(
+        "PASS 120 rate cells and 24 slopes, including raw rows, kernels, "
+        "operator errors on fixtures, scalar radii and slope uncertainty"
+    )

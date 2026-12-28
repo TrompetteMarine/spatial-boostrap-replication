@@ -3,12 +3,13 @@
 Run with Python 3.10+ and the repository's data directory as the sole argument.
 Uses only integer and rational operations for the tests. Floats are display only.
 """
+
 import csv
 import hashlib
-from fractions import Fraction as F
-from pathlib import Path
-from math import comb
 import sys
+from fractions import Fraction as F
+from math import comb
+from pathlib import Path
 
 
 def chisq_cdf_bounds(k, value):
@@ -30,16 +31,19 @@ def chisq_cdf_bounds(k, value):
 
 
 def check(data):
-    raw = data / 'la.data.3.AllStatesS'
-    assert hashlib.sha256(raw.read_bytes()).hexdigest() == '1d708cb81f789aa1a748c7d3f77a35cdbefe96f98233bbae7e7526489a116f72'
+    raw = data / "la.data.3.AllStatesS"
+    assert (
+        hashlib.sha256(raw.read_bytes()).hexdigest()
+        == "1d708cb81f789aa1a748c7d3f77a35cdbefe96f98233bbae7e7526489a116f72"
+    )
     # Exclude Alaska, Hawaii, DC and territories by Federal Information Processing code.
     states = set(range(1, 57)) - {2, 3, 7, 11, 14, 15, 43, 52}
     assert len(states) == 48
-    codes = {'LASST' + str(j).zfill(2) + '0' * 12 + '3' for j in states}
+    codes = {"LASST" + str(j).zfill(2) + "0" * 12 + "3" for j in states}
     months = [(2014, 12)] + [(y, m) for y in range(2015, 2025) for m in range(1, 13)]
     levels = {date: {} for date in months}
     with raw.open() as stream:
-        for record in csv.reader(stream, delimiter='\t'):
+        for record in csv.reader(stream, delimiter="\t"):
             code = record[0].strip()
             if code not in codes:
                 continue
@@ -55,35 +59,39 @@ def check(data):
     p = F(max(weights), sum(weights))
     N = len(weights)
     assert N == 120
-    print('April 2020 share', p, float(p))
-    print('Mean W', F(sum(weights), N * 48 * 100))
+    print("April 2020 share", p, float(p))
+    print("Mean W", F(sum(weights), N * 48 * 100))
     a, b = N * (1 - p), N * p
     alpha = F(1, 20)
     # The chi-square quantiles increase in k. These endpoint comparisons suffice.
-    for k, x, tail, sign in [(26, a, alpha / 2, '<'), (80, b, 1 - alpha / 2, '>'),
-                             (92, N, 1 - alpha / 2, '<'), (120, b, alpha / 2, '>')]:
+    for k, x, tail, sign in [
+        (26, a, alpha / 2, "<"),
+        (80, b, 1 - alpha / 2, ">"),
+        (92, N, 1 - alpha / 2, "<"),
+        (120, b, alpha / 2, ">"),
+    ]:
         lo, hi = chisq_cdf_bounds(k, x)
         assert lo <= hi
-        assert (hi < tail) if sign == '<' else (lo > tail)
-        print(f'F_{k}({float(x):.9f}) ~ {float(lo):.12f} {sign} {float(tail)}')
+        assert (hi < tail) if sign == "<" else (lo > tail)
+        print(f"F_{k}({float(x):.9f}) ~ {float(lo):.12f} {sign} {float(tail)}")
     # For 1 <= k <= 25, a subset composed of small months misses below
     # the pivot with probability > 0.05. Quantiles increase with k.
     # For k=1, F_1(x) <= sqrt(2x/pi) < sqrt(x).
     ordered = sorted(F(N * w, sum(weights)) for w in weights)
     assert ordered[9] < (alpha / 2) ** 2 and F(10, N) > alpha
     for low, high, r in [(2, 3, 80), (4, 5, 110), (6, 25, 110)]:
-        worst = sum(ordered[r - high:r])
+        worst = sum(ordered[r - high : r])
         assert chisq_cdf_bounds(low, worst)[1] < alpha / 2
         miss_lower = F(comb(r, high), comb(N, high))
         assert miss_lower > alpha
-        print(f'k={low}..{high} miss probability at least {float(miss_lower):.5f}')
+        print(f"k={low}..{high} miss probability at least {float(miss_lower):.5f}")
     # For 26 <= k <= 113, omitting April forces a miss. For 114 <= k <= 120
     # the inclusion probability is k/N. Thus 114 is the first passing value.
     assert F(113, N) < 1 - alpha == F(114, N)
-    print('PASS 95% pivot inclusion = 0 for k=26..80, = k/120 for k=92..120. First 95% at k=114.')
+    print("PASS 95% pivot inclusion = 0 for k=26..80, = k/120 for k=92..120. First 95% at k=114.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     if not __debug__:
-        raise RuntimeError('Assertions must be enabled.')
+        raise RuntimeError("Assertions must be enabled.")
     check(Path(sys.argv[1]))
