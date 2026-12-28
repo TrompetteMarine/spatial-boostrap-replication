@@ -49,3 +49,53 @@ The US Census Bureau provides the [2020 state mean population centres](https://w
 Use a spherical Lambert azimuthal equal-area projection with radius 6371 km and origin 39° N, 96° W. Distances are coordinatewise projected separations. The design is padded to 12,000 km per side. All physical pair separations in each coordinate are below half this side. The centring correction uses the entire padded area.
 
 The NOAA, BLS and Census inputs come from US federal statistical agencies. The outputs in this repository were produced for the accompanying study. No agency endorsement is implied. [SHA256DATA](../SHA256DATA) identifies the archived bytes, including text encoding and original line endings. Another download can differ even at the same URL.
+
+## US real wages
+
+[Chernozhukov, Fernández-Val and Melly (2013)](https://doi.org/10.3982/ECTA10582), *Econometrica* 81, 2205–2268. The [Econometric Society supplement](https://www.econometricsociety.org/publications/econometrica/2013/11/01/inference-counterfactual-distributions/supp/10582_data_and_programs_0.zip) is the source. Its README credits Nicole Fortin and the DiNardo, Fortin and Lemieux (1996) CPS extracts. We redistribute only calculated summaries and grid indices. Use the archive supplied by the publisher. Its SHA-256 digest is checked by both readers.
+
+- Data/un79rw.dta and Data/cps88.dta contain state identifiers before the authors' preparation step. Use the [Census state coding](https://microdata.epi.org/variables/geography/statecensus/) and the Census population centres listed above. Include Alaska, Hawaii and DC. Wages in the second wave are rounded to single precision after deflation, matching the Stata replacement. The earnings weight is already constructed.
+- Codes/data preparation.do, Codes/estimation dr.do and Codes/figures and tables.do give the selection, weights, transformation, evaluation grid and column definitions. The release files cfm_{group}_{year}.csv contain ordered indices and $10^{16} Q_b$ as integers, with widths in kilometres. See [design details](../docs/economics.md).
+- Results/men_logit and Results/women_logit are the authors’ Mata files. Columns 1 and 2 give observed log wages for 1979 and 1988. The reference files contain their grid indices at each probability, and grid files map rank to log wages. The external calculations use the same underlying records. They are computational benchmarks from a different implementation.
+- The optional direct integration partitions the torus at all membership changes, totals the areas of identical windows, reads both Stata files with a separate binary parser and checks all 16,830 readings. It uses only the Python standard library.
+
+From the repository root, store the downloaded supplement in a temporary directory, then run
+
+```sh
+tmp=$(mktemp -d)
+curl -fLsS https://www.econometricsociety.org/publications/econometrica/2013/11/01/inference-counterfactual-distributions/supp/10582_data_and_programs_0.zip -o "$tmp/cfm.zip"
+python tools/extract_cfm.py "$tmp/cfm.zip" "$tmp/release"
+for f in data/cfm*.csv
+do
+  cmp "$f" "$tmp/release/$(basename "$f")" || exit 1
+done
+python tools/check_cfm.py "$tmp/cfm.zip"
+```
+
+## Offshore lease sales
+
+[Source details and extraction](../docs/auctions.md) cover the Penn State OCS tract files, Hendricks, Pinkse and Porter (2003) and BOEM Table 2. The derived file hpp_holdout.csv preserves the full-data benchmarks and three new square readings separately for each sale. The offline checks recompute the comparison from the published columns.
+
+## U.S. inflation
+
+The five U.S. Bureau of Labor Statistics (BLS) PDFs below supply the inputs for `data/cpi.csv`. Keep the original file names. Their SHA-256 digests are recorded in `tools/extract_cpi.py`.
+
+* Owen J. Shoemaker (October 2009), [The Impact of High Variances at the Lowest Aggregate Levels on the CPI’s All-US–All-Items Variance](https://www.bls.gov/osmr/research-papers/2009/pdf/st090280.pdf), pp. 2–3 and 8–9. This BLS research paper gives a geographic bootstrap comparison. The bootstrap was a candidate estimator. The official variance procedure used stratified random groups (SRG).
+* BLS, [Historical CPI-U, U.S. city average, all items, December 2023 edition](https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202312.pdf), p. 2, rows 2004–07. The 48 monthly levels also agree with [CUUR0000SA0](https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems). This second feed updates and is unnecessary for extraction.
+* BLS, Variance Estimates for Price Changes in the Consumer Price Index, [2005](https://www.bls.gov/cpi/tables/variance-estimates/2005.pdf), [2006](https://www.bls.gov/cpi/tables/variance-estimates/2006.pdf) and [2007](https://www.bls.gov/cpi/tables/variance-estimates/2007.pdf), each p. 6, Table 1V, all items. The median 12-month change SEs of 0.10, 0.16 and 0.11 percentage points provide separate annual checks.
+
+For optional re-extraction, place the PDFs in a directory called `sources`. From the repository root run
+
+```sh
+python -m pip install PyMuPDF==1.26.6
+python tools/extract_cpi.py sources cpi-check.csv
+cmp data/cpi.csv cpi-check.csv
+```
+
+Each row gives a year-month and three estimated SEs in percentage points for the 12-month all-items change. The last two columns give the unadjusted national CPI-U level (1982–84 average = 100) and its 12-month lag. Calculate annual changes from those published levels. The original cost weights are unavailable in these files. Published levels have one decimal place through 2006 and three in 2007, so this observable target can differ from a change based on internal unrounded series.
+
+The extractor reads circles at the centres of the page 2 SRG markers and matches the B, R and J vector labels on page 8 to the 36 monthly ticks. It fits an affine map to each vertical axis. The common text baseline shift is estimated from the 2005 R markers alone and rounded to the nearest 0.12-point drawing increment (2.04 points). The two SRG plots differ by at most 0.000083 percentage points after calibration. The six decimal places retained for computation exceed the accuracy of the plotted series. Mean SEs reproduce the source's 0.144 (bootstrap), 0.125 (SRG) and 0.147 (jackknife). Pairwise correlations reproduce 0.65, 0.99 and 0.62 for bootstrap–SRG, bootstrap–jackknife and SRG–jackknife.
+
+For each month, 4,000 draws resample the 38 index areas as whole rows of current and lagged cost weights. Large cities are represented individually and groups of smaller cities can be noncontiguous. The national CPI-U is independently published and observable. The SRG series and the bootstrap originate from the same price survey. SRG estimates sampling variability and the annual medians corroborate the digitization. They cannot establish true population variance. Neither the temporal dependence of overlapping annual changes nor the area design meets the assumptions for independent fields with translated square windows.
+
+For a further audit, add [Shoemaker (2011), Figure 1, PDF page 3](https://www.bls.gov/osmr/research-papers/2011/pdf/st110080.pdf) to the same directory as st110080.pdf. Run `python tools/check_cpi_srg.py sources data/cpi.csv`. This checks the regular SEs using a separately published chart. The maximum difference over 36 months is 0.00050 percentage points before vertical calibration and 0.000123 afterward. These discrepancies are empirical checks, not guaranteed error bounds.
