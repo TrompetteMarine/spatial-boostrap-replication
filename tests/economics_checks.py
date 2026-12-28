@@ -83,6 +83,7 @@ def cpi(out):
 def wages(out):
     rows = read(out / "wages.csv")
     assert len(rows) == 84 and len({tuple(x.values())[:4] for x in rows}) == 84
+    observed = {}
     swapped = 0
     totals = defaultdict(lambda: np.zeros(2, dtype=int))
     for group in ("men", "women"):
@@ -126,6 +127,9 @@ def wages(out):
 
                 r = rank(0)
                 assert int(row["matched"]) == sum(r == truth)
+                if d == 8:
+                    observed[group, year, method] = [D(grid[j - 1]["log_wage"]) for j in r]
+                    observed[group, year, "cfm"] = [D(grid[j - 1]["log_wage"]) for j in truth]
                 if method == "wide" and d == 16:
                     other = "1979" if year == "1988" else "1988"
                     swapped += sum(r == np.array([int(t["rank" + other]) for t in ref]))
@@ -143,6 +147,7 @@ def wages(out):
     ]:
         assert tuple(totals[k]) == target
     assert swapped == 10
+    check_comparison(out, observed)
     print("PASS 3844 CFM benchmark ranks, all 84 design rows, independent integer error bounds")
 
 
@@ -177,3 +182,36 @@ def leases():
         assert abs(benchmark - D(row["W_BOEM"])) < D("1e-12")
         assert abs(real / f - usd) < 2
     print("PASS two lease-sale targets against BOEM using archived square variances")
+
+
+def check_comparison(out, observed):
+    from xml.etree import ElementTree
+
+    import wage_comparison
+
+    groups = ("men", "women")
+    keys = ("cfm", "local", "intermediate", "wide")
+    table = read(out / "wage_comparison.csv")
+    assert [(r["group"], int(r["percentile"])) for r in table] == [
+        (g, p) for g in groups for p in (10, 50, 90)
+    ]
+    curves = {}
+    for group in groups:
+        curves[group] = {}
+        for key in keys:
+            a, b = (observed[group, year, key] for year in ("1979", "1988"))
+            changes = [100 * (y.exp() / x.exp() - 1) for x, y in zip(a, b, strict=True)]
+            curves[group][key] = [float(z) for z in changes]
+            for row in table:
+                if row["group"] != group:
+                    continue
+                idx = 10 * int(row["percentile"]) - 20
+                assert abs(changes[idx] - D(row[key + "_pct"])) <= D("0.0000005")
+                if key == "cfm":
+                    for year, vals in [("1979", a), ("1988", b)]:
+                        assert abs(D(row["cfm_" + year]) - vals[idx].exp()) <= D("0.0000005")
+    assert D(table[4]["cfm_pct"]) > 0 > D(table[4]["local_pct"])
+    svg = (out / "wage_comparison.svg").read_text()
+    ElementTree.fromstring(svg)
+    assert wage_comparison.plot(curves) == svg
+    print("PASS six observed wage comparisons and two curves at all 961 probabilities per group")

@@ -4,7 +4,7 @@
 
 The target is $\operatorname{Var}((\sum_i X_i)/\sqrt{n})$. For a centred field the mean of its squared normalized total $W$ equals this target. Each target replicate supplies moving-square variances $Q_b$. Each independent auxiliary replicate supplies the complete field, hence both $W$ and $Q_b$.
 
-See the separate reports on [real releases](releases.md), [transfer rates](rates.md), [population intervals and Table 1](moments.md) and [target audits](audit.md).
+See the separate reports on [real releases](releases.md), [transfer rates](rates.md), [population intervals and expected length](moments.md) and [target audits](audit.md).
 
 ## 1. Estimation and intervals
 

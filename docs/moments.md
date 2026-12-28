@@ -1,6 +1,12 @@
 # Population intervals from audited totals
 
-[Table 1 data](../results/moments.csv) give 360 designs. Select the three empirical populations, audit size 48 and methods `gaussian` and `oracle2`. The table uses **expected** length. These experiments sample independent fields with replacement. [Fixed-panel audits](audit.md) sample historical records without replacement and ask a different question.
+[The archived results](../results/moments.csv) give 360 designs. Select the three empirical populations, audit size 48 and methods `gaussian` and `oracle2`. Lengths are expectations under each reference law. These experiments sample independent fields with replacement. [Fixed-panel audits](audit.md) sample historical records without replacement and ask a different question.
+
+![Interval coverage and expected length for nine audit sizes](../results/coverage.svg)
+
+### Why the BLS example is difficult
+
+At $k=48$, the Gaussian pivot covers only if $V_{48}/\theta$ is between about 30.75 and 69.02. April 2020 alone contributes about $120(0.88868)=106.64$. Even one such draw forces a miss. Without it, the conditional mean of the sum is about $48(120-106.64)/119=5.39$. The experiment yielded one hit in 50,000 draws. Inserting a historical kurtosis estimate of 4.91 into the moment procedure gave 27.69% coverage. This illustrates the risk of treating a historical estimate as a known population bound.
 
 ## Six reference laws
 

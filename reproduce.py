@@ -35,6 +35,7 @@ def regenerate():
     import audit_figure
     import audits
     import boulder_figure
+    import coverage_figure
     import economics_figure
     import inflation
     import moments
@@ -42,10 +43,12 @@ def regenerate():
     import rate_figure
     import rates
     import simulate
+    import wage_comparison
     import wages
 
     OUT.mkdir(exist_ok=True)
     wages.run(OUT)
+    wage_comparison.run(OUT)
     inflation.run(OUT)
     economics_figure.run(OUT)
     applications.run(OUT)
@@ -54,6 +57,7 @@ def regenerate():
     simulate.run(states, OUT)
     audits.run(OUT)
     moments.run(OUT)
+    coverage_figure.run(OUT)
     rates.run(OUT)
     rate_figure.run(OUT)
     audit_figure.run(OUT)
@@ -69,6 +73,7 @@ def verify(audit):
     import raw_panels
 
     import boulder_figure
+    import coverage_figure
     import layout
     import rate_figure
 
@@ -80,6 +85,7 @@ def verify(audit):
     layout.run(OUT)
     audit_checks.run(OUT)
     moment_checks.run(OUT)
+    coverage_figure.check(OUT)
     rate_checks.run(OUT)
     rate_figure.check(OUT)
     if audit:
