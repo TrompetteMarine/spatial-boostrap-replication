@@ -71,6 +71,7 @@ def verify(audit):
     import moment_checks
     import rate_checks
     import raw_panels
+    import wage_shape
 
     import boulder_figure
     import coverage_figure
@@ -78,6 +79,7 @@ def verify(audit):
     import rate_figure
 
     economics_checks.run(OUT)
+    wage_shape.run()
     application_checks.run(OUT)
     boulder_figure.check(OUT)
     checks.run(OUT)

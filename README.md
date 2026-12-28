@@ -6,7 +6,7 @@ Replication package for Gabriel L.S. Bontemps. The study asks what can be learne
 
 ![Real hourly wage changes in the original econometric analysis and reconstructions from rounded windows](results/wage_comparison.svg)
 
-At eight decimal places, two algebraically exact designs give different answers about the change in the female median wage. The wide windows reproduce the 10.42% increase computed from the observed quantiles in the Chernozhukov, Fernández-Val and Melly (2013) replication archive. The four local windows imply a 13.24% decrease. The figure illustrates the sensitivity of the local formula to rounding. The square summaries are our own release on the original data.
+At eight decimals, wide windows recover all 3,844 reference ranks from the Chernozhukov, Fernández-Val and Melly (2013) wage files. The local formula recovers two. Enforcing monotonicity removes the local reversal of women's median wage growth, but restores few exact ranks. The [sensitivity check](docs/supplement.md#monotonicity-and-rounding) compares the three rules. We constructed the spatial summaries for this exercise.
 
 ## Reproduce
 
@@ -34,6 +34,7 @@ The full run takes a few minutes on a typical development machine. The [input](S
 | Question | Outputs | Implementation and checks |
 |---|---|---|
 | Can the observed wage comparisons be recovered? | [Table 1](results/wage_comparison.csv) and [all percentiles](results/wage_comparison.svg) | [Calculations](src/wage_comparison.py) and [independent check](tests/economics_checks.py) |
+| How much does monotonicity help? | [Rank counts and changes](docs/supplement.md#monotonicity-and-rounding) | [Exact arithmetic and isotonic checks](tests/wage_shape.py) |
 | How does rounding affect wage recovery? | [Quantile matches](results/wages.csv) and [design comparison](results/economics.svg) | [Decoder](src/wages.py), [release construction](tools/extract_cfm.py) and [direct window integration](tools/check_cfm.py) |
 | Does CPI calibration transfer? | [Held-out months](results/cpi_holdout.csv) and [errors](results/cpi_errors.csv) | [Computation](src/inflation.py), [source charts](tools/extract_cpi.py) and [external check](tools/check_cpi_srg.py) |
 | Do sale totals match federal records? | [BOEM comparison](data/hpp_holdout.csv) | [Neighborhood bootstrap](tools/hpp.py), [new square releases](tools/hpp_holdout.py) and [checks for all three applications](tests/economics_checks.py) |

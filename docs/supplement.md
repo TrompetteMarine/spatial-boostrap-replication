@@ -10,7 +10,21 @@ This supplement separates the observed wage comparison in the paper from additio
 
 **Figure S1.** Changes in hourly wages in 1979 dollars at 961 probabilities per sex. Each change is 100 times the ratio of the 1988 wage to the 1979 wage minus 100. The two years are evaluated on a common pooled grid within each sex. The steps show unsmoothed reconstructions. The wide curve coincides with the archived observed quantiles at every probability. The intermediate comparison appears in Table 1. The original replication archive supplies the weighted grid quantiles. The spatial bootstrap is a new calculation, separate from the original individual resampling and counterfactual analysis.
 
-At eight decimals, 3,843 of the 3,844 wide-window ranks can be certified before consulting the archive. The last rank matches too. At ten decimals the rounding bound certifies every rank. The local formula also recovers and certifies every rank at sixteen decimals. Its error amplification at eight decimals is large enough to reverse the sign of the female median wage change.
+### Monotonicity and rounding
+
+The raw local reconstruction has 695 adjacent decreases across the four squared distribution curves at eight decimals. We repeat the first-crossing calculation after either fitting a nondecreasing sequence by least squares or sorting the values in increasing order. Both rules give each threshold equal weight, separately by year and sex. Neither uses the archived ranks to fit the curve. For the rearrangement principle see [Chernozhukov, Fernández-Val and Galichon (2010)](https://doi.org/10.3982/ECTA7880).
+
+| Reconstruction at eight decimals | Women's 10th percentile | Women's median | Exact ranks out of 3,844 |
+|---|---:|---:|---:|
+| CFM benchmark | −20.58% | +10.42% | 3,844 |
+| Local, first crossing | +8.62% | −13.24% | 2 |
+| Local, isotonic least squares | −11.63% | +17.77% | 136 |
+| Local, increasing rearrangement | −3.33% | +8.04% | 120 |
+| Wide, all three rules | −20.58% | +10.42% | 3,844 |
+
+The counts pool 961 probability levels in each of four year-by-sex groups, including ties. Both sign reversals disappear after correction. The large difference in rank accuracy remains. At eight decimals the rounding bound certifies 3,843 wide ranks before inspecting the benchmark. The remaining rank matches empirically. Ten decimals certify all wide ranks. The local formula needs sixteen decimals among the precisions compared here to certify every rank.
+
+Run `python tests/wage_shape.py` from the repository root or use the standard replication commands. The [check](../tests/wage_shape.py) uses rational arithmetic up to the crossing step. It verifies all cumulative residual inequalities for the isotonic projection, all printed comparison cells and the reported sensitivity. In the raw curves a crossing is the first grid point that meets or exceeds the squared probability. The running maximum permits a binary search without moving this crossing. The wide and local identities hold before rounding. This exercise measures numerical sensitivity. The [controlled grid experiment](report.md) treats the distinct problem of a common shock that remains invisible at full precision.
 
 ## 2. Inflation and other releases
 
@@ -51,4 +65,4 @@ For the Gaussian grid experiment, adding a common covariance component raises th
 | BLS | 95.10 | 284 | 0.002% | Unbounded interval | Infinite |
 | BLS excluding 2020 | 6.34 | 18 | 76.06% | 99.90% | 3.48 |
 
-The exact unrounded bounds determine feasibility. The first count concerns finite expected length uniformly over the corresponding moment class. A given finite empirical distribution can admit additional shortcuts if known. With Gaussian data matched to the two full panels in second moments, 100,000 trials gave pivot coverage of 95.04% and 94.97%. These experiments do not establish coverage for future dependent months.
+The exact unrounded bounds determine feasibility. The first count concerns honest coverage throughout the moment class with finite expected length at each law. A given finite empirical distribution can admit additional shortcuts if known. With Gaussian data matched to the two full panels in second moments, 100,000 trials gave pivot coverage of 95.04% and 94.97%. These experiments do not establish coverage for future dependent months.
