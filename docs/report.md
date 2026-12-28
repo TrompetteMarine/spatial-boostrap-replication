@@ -4,6 +4,8 @@
 
 The target is the variance of the site sum divided by the square root of the number of sites. For a centred field the mean of its squared normalized total $W$ equals this target. Each target replicate supplies moving-square variances $Q_b$. Each independent auxiliary replicate supplies the complete field, hence both $W$ and $Q_b$.
 
+See the separate reports on [transfer rates](rates.md), [population intervals and Table 1](moments.md) and [target audits](audit.md).
+
 ## 1. Estimation and intervals
 
 For base width $s$ on the square torus of side $H$, set $D_s=1-25(s/H)^2$ and $T_s=(Q_s/2-4Q_{2s}+4.5Q_{3s})/D_s$. The signed estimate adds the auxiliary mean of $W-T_s$ to the target mean of $T_s$. Its drift allowance bounds the absolute difference between the two populations’ expected corrections.
@@ -16,7 +18,7 @@ over 7,801 log-spaced values of $u$ from $\exp(-18)$ to $\exp(60)$. This choice 
 
 With $z=\log(2/\beta)$ the sample radius is $2S(\sqrt{z/m}+z/m)/\sqrt q$. Add both radii and the drift allowance. Intersect across widths and with the nonnegative axis. Each method stands alone. Combining nominal 95% procedures after inspection would need an extra allocation of error. An empty interval counts as a miss with zero length. Simulation rows within a draw share randomness.
 
-## 2. Table 1
+## 2. Grid experiment
 
 Use 2,000 repetitions on a 12 by 12 periodic unit grid, 512 fields per sample and base widths 1 and 2. Both samples have independent site noise of variance 0.5 and an independent field-wide shift of variance 1.5/144. Only the target changes. The archive comparison uses the exact chi-square pivot for its 512 squared totals and presumes equal target and archive variances.
 

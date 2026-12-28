@@ -19,7 +19,7 @@ def main():
         "--check", action="store_true", help="Use existing results without writing files"
     )
     parser.add_argument(
-        "--audit", action="store_true", help="Run independent checks on the baseline and target audit experiments"
+        "--audit", action="store_true", help="Run independent checks on the baseline, target and moment experiments"
     )
     args = parser.parse_args()
     for key in ["OPENBLAS", "MKL", "OMP", "BLIS"]:
@@ -34,6 +34,8 @@ def main():
     print("PASS frozen inputs", flush=True)
     import audit_checks, checks, layout, raw_panels
 
+    import rate_figure
+
     if not args.check:
         import audit_figure, audits, panels, simulate
 
@@ -41,16 +43,26 @@ def main():
         states = panels.run(OUT)
         simulate.run(states, OUT)
         audits.run(OUT)
+        import moments, rates
+        moments.run(OUT)
+        rates.run(OUT)
+        rate_figure.run(OUT)
         audit_figure.run(OUT)
     checks.run(OUT)
     raw_panels.run()
     layout.run(OUT)
     audit_checks.run(OUT)
+    import moment_checks, rate_checks
+    moment_checks.run(OUT)
+    rate_checks.run(OUT)
+    rate_figure.check(OUT)
     if args.audit:
         import audit_replay, replay
 
         replay.run(OUT)
         audit_replay.run(OUT)
+        import moment_replay
+        moment_replay.run(OUT)
     print(f"PASS in {monotonic()-start:.1f} seconds")
 
 
