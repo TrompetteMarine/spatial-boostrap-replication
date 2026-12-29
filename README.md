@@ -2,7 +2,7 @@
 
 Replication package for Gabriel L.S. Bontemps. The study asks what can be learned about an aggregate when the available record contains only bootstrap variances. It covers exact recovery, variance estimation with a reference archive, and the number of totals needed for useful intervals.
 
-[Paper, Table 1](results/wage_comparison.csv) · [Supplementary analyses and figures](docs/supplement.md) · [Methods](docs/report.md) · [Data sources](data/SOURCES.md)
+[Paper, Table 1](results/wage_comparison.csv) · [Supplementary analyses and figures](docs/supplement.md) · [Methods](docs/report.md) · [Data sources](data/SOURCES.md) · [Lean proofs](verification/README.md)
 
 ![Real hourly wage changes in the original econometric analysis and reconstructions from rounded windows](results/wage_comparison.svg)
 
@@ -28,6 +28,15 @@ python reproduce.py --audit
 | `python reproduce.py --check --audit` | Replay against the archived outputs without overwriting them. |
 
 The full run takes a few minutes on a typical development machine. The [input](SHA256DATA) and [output](SHA256RESULTS) digests protect the archived bytes. Numerical checks permit specified tolerances for platform-dependent floating-point operations. For an exact comparison on a matching host, run `git diff --exit-code -- results` after regeneration.
+
+## Verify the proofs
+
+The [Lean verification guide](verification/README.md) connects each result to
+its exact hypotheses and proof. To check the distinction between bounding and
+recovering a squared total, run `bash verification/check.sh Release17`.
+To check all eight main arguments and their dependencies, run
+`bash verification/check.sh` or select [Lean proofs](https://github.com/TrompetteMarine/spatial-boostrap-replication/actions/workflows/lean.yml)
+under Actions. These checks are independent of the numerical replication.
 
 ## Find a result
 

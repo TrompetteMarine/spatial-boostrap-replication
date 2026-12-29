@@ -1,0 +1,64 @@
+name: Lean proofs
+
+on:
+  push:
+    branches: [main]
+    paths: ['verification/**', '.github/workflows/lean.yml']
+  pull_request:
+    paths: ['verification/**', '.github/workflows/lean.yml']
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Proof selection
+        type: choice
+        options: [core, all, GapBridge, Audit17, Endpoint17, Release17, FullRate, ArchiveChoice, Cells17, Simultaneous]
+        default: core
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}-${{ inputs.profile || 'core' }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PROFILE: ${{ inputs.profile || 'core' }}
+      LEAN_NUM_THREADS: "1"
+      WORKERS: "3"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Rebuild local proofs and replay the kernel
+        run: bash verification/check.sh "$PROFILE"
+      - name: Check the verifier against invalid declarations
+        working-directory: verification
+        run: |
+          export PATH="$PWD/.lake/lean-4.19.0-linux/bin:$PATH"
+          python3 checks/negative.py
+      - name: Summarize the checked statements
+        working-directory: verification
+        run: |
+          {
+            echo "## Lean proof checks ($PROFILE)"
+            echo
+            echo "Commit $GITHUB_SHA"
+            echo
+            echo "See verification/README.md for the assumptions behind these statements."
+            echo
+            echo '~~~'
+            grep -E '^(BASE |ALLOWED_UNION |VERIFIED )' ".lake/replay-$PROFILE.log"
+            echo '~~~'
+            echo
+            echo '<details><summary>Matched declarations</summary>'
+            echo
+            echo '~~~'
+            awk '/^TYPE_OK / {print $3}' ".lake/replay-$PROFILE.log"
+            echo '~~~'
+            echo
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
