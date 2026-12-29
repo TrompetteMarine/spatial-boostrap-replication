@@ -3,8 +3,12 @@ data/** -text
 *.py text eol=lf
 *.md text eol=lf
 *.csv text eol=lf
+data/treasury/*.csv -text
 *.svg text eol=lf
 *.toml text eol=lf
 *.yml text eol=lf
 *.cff text eol=lf
 SHA256* text eol=lf
+*.lean text eol=lf
+*.tsv text eol=lf
+*.sh text eol=lf

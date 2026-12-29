@@ -43,10 +43,12 @@ def regenerate():
     import rate_figure
     import rates
     import simulate
+    import treasury
     import wage_comparison
     import wages
 
     OUT.mkdir(exist_ok=True)
+    treasury.run(OUT)
     wages.run(OUT)
     wage_comparison.run(OUT)
     inflation.run(OUT)
@@ -71,6 +73,7 @@ def verify(audit):
     import moment_checks
     import rate_checks
     import raw_panels
+    import treasury_checks
     import wage_shape
 
     import boulder_figure
@@ -78,6 +81,7 @@ def verify(audit):
     import layout
     import rate_figure
 
+    treasury_checks.run(OUT)
     economics_checks.run(OUT)
     wage_shape.run()
     application_checks.run(OUT)

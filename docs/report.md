@@ -1,8 +1,10 @@
 # Computational report
 
-**Estimating the Variance of a Spatial Sum from Bootstrap Summaries**
+**Estimating the Variance of a Random Field Total from Bootstrap Summaries**
 
-The target is $\operatorname{Var}((\sum_i X_i)/\sqrt{n})$. For a centred field the mean of its squared normalized total $W$ equals this target. Each target replicate supplies moving-square variances $Q_b$. Each independent auxiliary replicate supplies the complete field, hence both $W$ and $Q_b$.
+The target is $\operatorname{Var}((\sum_i X_i)/\sqrt{n})$. For a centred field the mean of its squared normalised total $W$ equals this target. The paper begins with arbitrary resampling weights. The [Treasury calculation](treasury.md) uses two maturities and the [wage calculation](economics.md) uses state contributions.
+
+This report describes the spatial experiments. Each target replicate supplies moving-square variances $Q_b$. Each independent archive replicate supplies the complete field, hence both $W$ and $Q_b$.
 
 See the separate reports on [real releases](releases.md), [transfer rates](rates.md), [population intervals and expected length](moments.md) and [target audits](audit.md).
 
@@ -50,7 +52,7 @@ These bounds concern the chosen direction. Only the lower endpoint carries over 
 
 For the simulation only the 48 locations enter. Draw 96 archive and 512 target fields per trial, with the same covariance in both samples. With coordinate separations $u,v$ in km, the off-diagonal entries are $0.5\exp(-(u+v)/900)$ and the diagonal is one. The true variance is 5.489015. Use PCG64 seed 26122603, batches of 25, independent standard normals for archive then target, and a lower Cholesky factor. The same 1,500 trials feed all three methods.
 
-For the absolute procedure, allocate 0.025 to the 2,256 archive variances of site sums and differences. For an archive of size $m$ the implementation divides each mean square by the two positive roots of $r-1-\log r=2\log(2/\eta)/m$ with $\eta=0.025/2256$. These conservative chi-square tail bounds implement the pair intervals allowed in the paper. Difference the two intervals and divide by four. Sum the larger absolute endpoint over ordered remote pairs, divide by 48 and take the running minimum. Add this bound divided by $D_s$ to the target radius. At 1,600 km the average upper bound is 18.271 against a true tail of 0.403. The independent replay uses raw squared pair sums and differences and both real branches of Lambert W.
+For the absolute procedure, allocate 0.025 to the 2,256 archive variances of site sums and differences. For an archive of size $m$ the implementation divides each mean square by the two positive roots of $r-1-\log r=2\log(2/\eta)/m$ with $\eta=0.025/2256$. This additional comparison uses conservative chi-square bounds for each pair. Difference the two intervals and divide by four. Sum the larger absolute endpoint over ordered remote pairs, divide by 48 and take the running minimum. Add this bound divided by $D_s$ to the target radius. At 1,600 km the average upper bound is 18.271 against a true tail of 0.403. The independent replay uses raw squared pair sums and differences and both real branches of Lambert W.
 
 | Procedure | Hits | Empty | Mean length | Monte Carlo SE of length |
 | --- | ---: | ---: | ---: | ---: |

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this replication package and identify the commit used."
-title: "Estimating the Variance of a Spatial Sum from Bootstrap Summaries"
+title: "Estimating the Variance of a Random Field Total from Bootstrap Summaries"
 type: software
 authors:
   - family-names: Bontemps

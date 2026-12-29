@@ -1,12 +1,20 @@
-# Estimating the Variance of a Spatial Sum from Bootstrap Summaries
+# Estimating the Variance of a Random Field Total from Bootstrap Summaries
 
-Replication package for Gabriel L.S. Bontemps. The study asks what can be learned about an aggregate when the available record contains only bootstrap variances. It covers exact recovery, variance estimation with a reference archive, and the number of totals needed for useful intervals.
+Replication package for Gabriel L.S. Bontemps. When a producer retains only bootstrap variances, can an analyst recover the variance of a field total? The paper asks how many records must be audited for intervals of useful length.
 
-[Paper, Table 1](results/wage_comparison.csv) · [Supplementary analyses and figures](docs/supplement.md) · [Methods](docs/report.md) · [Data sources](data/SOURCES.md) · [Lean proofs](verification/README.md)
+| Manuscript | Reproduce | Read |
+|---|---|---|
+| Section 5.1 · US Treasury yields | [Annual variances and bounds](results/treasury.csv) | [Two-site design](docs/treasury.md) |
+| Section 5.2 · US wages, Table 1 | [Six wage comparisons](results/wage_comparison.csv) | [Rounding and ranks](docs/economics.md) |
+| Section 5.3 · Covariance drift, Table 2 | [Coverage and mean length](results/simulations.csv) | [Grid experiment](docs/report.md#2-grid-experiment) |
+
+[Data sources](data/SOURCES.md) · [Lean checks](verification/README.md) · [Additional analyses and figures](docs/supplement.md)
+
+The Treasury and wage summaries are constructed from the published data. For the 249 changes in two- and ten-year yields in 2024, the variance of the average change is 31.89 squared basis points. The separate variances allow values from 2.62 to 32.65. Combining the pooled and singleton variances recovers the answer exactly before rounding, on all 994 dates across 2022–2025.
 
 ![Real hourly wage changes in the original econometric analysis and reconstructions from rounded windows](results/wage_comparison.svg)
 
-At eight decimals, wide windows recover all 3,844 reference ranks from the Chernozhukov, Fernández-Val and Melly (2013) wage files. The local formula recovers two. Enforcing monotonicity removes the local reversal of women's median wage growth, but restores few exact ranks. The [sensitivity check](docs/supplement.md#monotonicity-and-rounding) compares the three rules. We constructed the spatial summaries for this exercise.
+At eight decimals, wide windows recover all 3,844 reference ranks from the Chernozhukov, Fernández-Val and Melly (2013) wage files. The local formula recovers two. Enforcing monotonicity removes the local reversal of women's median wage growth, but restores few exact ranks. The [sensitivity check](docs/supplement.md#monotonicity-and-rounding) compares the three rules.
 
 ## Reproduce
 
@@ -23,7 +31,7 @@ python reproduce.py --audit
 | Command | Scope |
 |---|---|
 | `python reproduce.py --check` | Verify both checksum manifests and check the archived calculations without writing results. |
-| `python reproduce.py` | Regenerate all 31 outputs in `results/` and check numerical identities and printed results. |
+| `python reproduce.py` | Regenerate all 32 outputs in `results/` and check numerical identities and printed results. |
 | `python reproduce.py --audit` | Also replay 20,500 baseline intervals, 600 audit rows and 360 moment designs independently. |
 | `python reproduce.py --check --audit` | Replay against the archived outputs without overwriting them. |
 
@@ -31,18 +39,23 @@ The full run takes a few minutes on a typical development machine. The [input](S
 
 ## Verify the proofs
 
-The [Lean verification guide](verification/README.md) connects each result to
-its exact hypotheses and proof. To check the distinction between bounding and
-recovering a squared total, run `bash verification/check.sh Release17`.
-To check all eight main arguments and their dependencies, run
-`bash verification/check.sh` or select [Lean proofs](https://github.com/TrompetteMarine/spatial-boostrap-replication/actions/workflows/lean.yml)
-under Actions. These checks are independent of the numerical replication.
+The [verification guide](verification/README.md) maps the manuscript to the exact Lean statements and lists the assumptions supplied by the written proofs. Run the new checks separately or include them in the default selection.
+
+```sh
+bash verification/check.sh Finance19
+bash verification/check.sh Select19
+bash verification/check.sh core
+bash verification/check.sh all
+```
+
+`Finance19` checks the three two-site identities. `Select19` includes the four inequalities in `Boundary18` and a fifth check of the conditional coverage calculation. The [Lean proofs workflow](https://github.com/TrompetteMarine/spatial-boostrap-replication/actions/workflows/lean.yml) runs the core selection on proof changes. The numerical replication runs independently.
 
 ## Find a result
 
 | Question | Outputs | Implementation and checks |
 |---|---|---|
 | Can the observed wage comparisons be recovered? | [Table 1](results/wage_comparison.csv) and [all percentiles](results/wage_comparison.svg) | [Calculations](src/wage_comparison.py) and [independent check](tests/economics_checks.py) |
+| What do two resampling variances reveal about yields? | [Exact and rounded annual results](results/treasury.csv) | [Rational decoder](src/treasury.py) and [independent integer checks](tests/treasury_checks.py) |
 | How much does monotonicity help? | [Rank counts and changes](docs/supplement.md#monotonicity-and-rounding) | [Exact arithmetic and isotonic checks](tests/wage_shape.py) |
 | How does rounding affect wage recovery? | [Quantile matches](results/wages.csv) and [design comparison](results/economics.svg) | [Decoder](src/wages.py), [release construction](tools/extract_cfm.py) and [direct window integration](tools/check_cfm.py) |
 | Does CPI calibration transfer? | [Held-out months](results/cpi_holdout.csv) and [errors](results/cpi_errors.csv) | [Computation](src/inflation.py), [source charts](tools/extract_cpi.py) and [external check](tools/check_cpi_srg.py) |

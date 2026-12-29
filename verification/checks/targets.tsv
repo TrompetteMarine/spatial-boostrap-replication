@@ -13,6 +13,10 @@ Boundary	HtBoundary.det
 Boundary	HtBoundary.length
 Boundary	HtBoundary.noUpper
 Boundary	HtBoundary.twoPoint
+Boundary18	Boundary18.cost
+Boundary18	Boundary18.gain
+Boundary18	Boundary18.inclusion
+Boundary18	Boundary18.truncate
 Calibration17	Calibration17.gaussianMix
 Calibration17	Calibration17.jensen
 Cells17	Cells17.balance
@@ -65,6 +69,9 @@ FieldBridge	FieldBridge.sameRelease
 FieldBridge	FieldBridge.signedCentered
 FieldBridge	FieldBridge.squareAmp
 FieldBridge	FieldBridge.uniformProbability
+Finance19	Finance19.pooled
+Finance19	Finance19.reconstruct
+Finance19	Finance19.separate
 Fraction	SensorFraction.block
 Fraction	SensorFraction.markov
 Fraction	SensorFraction.meanMoment
@@ -165,6 +172,7 @@ Risk	SensorRisk.expected
 Risk	SensorRisk.testing
 Scalar17	Scalar17.archive
 Scalar17	Scalar17.rates
+Select19	Select19.conditional
 Simultaneous	Simultaneous.budget
 Simultaneous	Simultaneous.coverage
 Simultaneous	Simultaneous.transform

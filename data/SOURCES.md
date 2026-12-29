@@ -99,3 +99,16 @@ The extractor reads circles at the centres of the page 2 SRG markers and matches
 For each month, 4,000 draws resample the 38 index areas as whole rows of current and lagged cost weights. Large cities are represented individually and groups of smaller cities can be noncontiguous. The national CPI-U is independently published and observable. The SRG series and the bootstrap originate from the same price survey. SRG estimates sampling variability and the annual medians corroborate the digitization. They cannot establish true population variance. Neither the temporal dependence of overlapping annual changes nor the area design meets the assumptions for independent fields with translated square windows.
 
 For a further audit, add [Shoemaker (2011), Figure 1, PDF page 3](https://www.bls.gov/osmr/research-papers/2011/pdf/st110080.pdf) to the same directory as st110080.pdf. Run `python tools/check_cpi_srg.py sources data/cpi.csv`. This checks the regular SEs using a separately published chart. The maximum difference over 36 months is 0.00050 percentage points before vertical calibration and 0.000123 afterward. These discrepancies are empirical checks, not guaranteed error bounds.
+
+## US Treasury daily par yields
+
+The US Department of the Treasury publishes [daily par yield curves](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve). The files below retain the original annual CSV downloads. The [input checksums](../SHA256DATA) fix the vintage used in the paper.
+
+| File | Treasury download | Joint quotes |
+|---|---|---:|
+| [treasury/2022.csv](treasury/2022.csv) | [2022 daily par yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page&_format=csv) | 249 |
+| [treasury/2023.csv](treasury/2023.csv) | [2023 daily par yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_yield_curve&field_tdr_date_value=2023&page&_format=csv) | 250 |
+| [treasury/2024.csv](treasury/2024.csv) | [2024 daily par yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv) | 250 |
+| [treasury/2025.csv](treasury/2025.csv) | [2025 daily par yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv) | 249 |
+
+Use the Date, 2 Yr and 10 Yr columns. Keep jointly observed rates, sort by date within year and multiply rates in percent by 100 to obtain basis points. Form changes between consecutive observations within each year. Centre each maturity separately. The [Treasury analysis](../docs/treasury.md) constructs the resampling summaries from the published rates.

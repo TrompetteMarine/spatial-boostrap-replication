@@ -3,6 +3,10 @@ Audit17
 Endpoint17
 Release17
 FullRate
+Select19
+AuditBridge
+Finance19
+WageBridge
+Simultaneous
 ArchiveChoice
 Cells17
-Simultaneous

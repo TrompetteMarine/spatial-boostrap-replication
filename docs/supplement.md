@@ -1,6 +1,6 @@
 # Supplementary analyses and figures
 
-This supplement separates the observed wage comparison in the paper from additional applications and simulations. The [replication instructions](../README.md) regenerate the figures and data offline from the archived inputs. Only the controlled reference laws give known population coverage.
+For the three exercises in the paper see [Treasury yields](treasury.md), [wage quantiles](economics.md) and [grid coverage](report.md#2-grid-experiment). This guide collects sensitivity checks and additional experiments. The [replication instructions](../README.md) regenerate the figures and data offline from the archived inputs. Only the controlled reference laws give known population coverage.
 
 ## 1. Reconstructing the paper's wage comparison
 
