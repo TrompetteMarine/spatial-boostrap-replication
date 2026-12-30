@@ -11,7 +11,7 @@ on:
       profile:
         description: Proof selection
         type: choice
-        options: [core, all, GapBridge, Audit17, Endpoint17, Release17, FullRate, ArchiveChoice, Cells17, Simultaneous]
+        options: [core, all, GapBridge, Audit17, Endpoint17, Release17, FullRate, NetworkShare, Groups, TwoSites]
         default: core
 
 permissions:

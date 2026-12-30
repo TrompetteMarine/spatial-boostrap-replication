@@ -1,56 +1,53 @@
 # Estimating the Variance of a Random Field Total from Bootstrap Summaries
 
-Replication package for Gabriel L.S. Bontemps. When a producer saves bootstrap variances, can a reader recover the variance of a total? A summary can bound the squared total without revealing it. The distinction determines how many original records must be reopened for useful confidence intervals.
+**Gabriel L.S. Bontemps** · Replication code and Lean checks
 
-## Reproduce the paper
+[![Replication](https://github.com/TrompetteMarine/spatial-boostrap-replication/actions/workflows/replication.yml/badge.svg)](https://github.com/TrompetteMarine/spatial-boostrap-replication/actions/workflows/replication.yml)
+[![Lean proofs](https://github.com/TrompetteMarine/spatial-boostrap-replication/actions/workflows/lean.yml/badge.svg)](https://github.com/TrompetteMarine/spatial-boostrap-replication/actions/workflows/lean.yml)
 
-| Study | Question | Outputs |
+Which bootstrap variances suffice to estimate the variance of a total? The paper separates exact recovery, finite expected length at each law and uniform control of expected length relative to the true variance.
+
+The application uses US industry returns around 92 monetary policy announcements. A third standard error identifies the covariance of the direct and network effects under common resampling. With the 1992 input–output table and month-end weights, the range of network shares consistent with the nominal 95% test narrows from **57.5–93.1%** to **72.3–87.5%**. The first interval allows every covariance compatible with the component errors.
+
+## Reproduce the results
+
+Use Python 3.12 from the repository root. The numerical analysis uses the standard library and runs offline. The two commands below read the six published rows, recompute the CSVs, check all 36 endpoints by an independent bisection and verify the two-site calculations in Section 3.
+
+~~~sh
+python3 reproduce.py --check
+python3 reproduce.py --audit
+~~~
+
+| Paper | Source | Results |
 |---|---|---|
-| [§5.1 · US Treasury yields](docs/treasury.md) | Which pair of summaries preserves the variance of the average yield change? | [Annual variances and sharp ranges](results/treasury.csv) |
-| [§5.2 · US wages](docs/wages.md) | Can rounding hide an observed wage increase? | [Table 1](results/wage_comparison.csv) · [Precision study](results/wage_summary.csv) · [Individual ranks](results/wage_ranks.csv) |
-| [§5.3 · Sector shocks](docs/sectors.md) | Can an archive correct for a change in portfolio risk? | [Table 2 with Monte Carlo errors](results/sectors.csv) |
+| Section 3 | [Two-site arithmetic](tests/independent.py) | Audit thresholds, expected length ratios and deterministic lower bound |
+| Section 5 | [Six released rows](data/release.csv) and [extraction](data/read_release.py) | [Table 1](results/table1.csv), [estimates to ten decimals](results/results.csv) and [comparison plot](results/Network_Share.pdf) |
+| Sections 2–5 | [Lean instructions and scope](verification/README.md) | [Statement inventory](verification/checks/targets.tsv) and [stock-return statements](verification/Proofs/NetworkShareTypes.lean) |
 
-We construct the two empirical releases from published inputs. The Treasury and wage examples measure recovery against known empirical quantities. Only the simulation evaluates repeated-sample coverage. The [Lean guide](verification/README.md) lists the mathematical statements checked separately.
+See the [source and methods](docs/stock-returns.md) for the original publication, rounding sensitivity, output columns and interpretation. The point estimates use the sum of the two published components. The paper’s 70% benchmark is approximate. The comparisons are marginal and do not test differences across models.
 
-Use Python 3.12 from the repository root. After installation, the main experiment runs offline.
+## Check the source and draw the figure
+
+The optional source check requires Poppler. It checks the edition by SHA-256 and compares both panels of the working paper with the saved observations. Matplotlib is only needed for the figure.
 
 ~~~sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python reproduce.py --audit
+curl -fL https://www.bostonfed.org/-/media/Documents/Workingpapers/PDF/2017/wp1715.pdf -o wp1715.pdf
+python3 reproduce.py --source wp1715.pdf --audit
+python3 -m pip install -r requirements.txt
+python3 plot.py --check
 ~~~
 
-This regenerates five CSVs and a figure in a temporary directory, compares them with the [saved digests](SHA256RESULTS) and runs the independent checks below. It leaves the repository unchanged. Use **python reproduce.py --check** to verify just the saved [inputs](SHA256DATA) and results, or **python reproduce.py --check --audit** to audit the saved results. Run with assertions enabled. Exact file comparisons use the [pinned packages](requirements.txt) on Linux with Python 3.12.
+Use `python3 reproduce.py --write` to rewrite the two CSV files and `python3 plot.py` to redraw the PDF. Figure rendering may differ across platforms. The check verifies the stored file digest and reports whether a fresh rendering matches byte for byte.
 
-## What changes when the summaries change?
-
-**Treasury yields.** For 249 daily changes in 2024, the empirical variance of the average change in the two- and ten-year yields was 31.89 squared basis points. Saving two separate variances leaves a range from 2.62 to 32.65. Saving the pooled variance and the variance across maturities recovers the answer exactly.
-
-**Wage growth.** Both designs recover all 3,844 observed quantile ranks in Chernozhukov, Fernández-Val and Melly (2013) at full precision. At four decimals the observed 5.40% rise at the men's 90th percentile survives when the probability of drawing both groups is one third. At one hundredth the recovered increase is zero. A match means agreement with the benchmark. A certificate means the rounding bounds alone establish the rank.
-
-![Matched and certified wage ranks by precision and probability of drawing both groups](results/wage_precision.svg)
-
-**Portfolio variance.** In 2,000 trials, sector-specific shocks and a common shock each doubled the variance. The corrected interval covered in every trial of the first case and missed in every trial of the second when the allowed drift was zero. In the second case an externally justified allowance of two gave 99.8% coverage and increased mean length from 0.829 to 4.450.
-
-## Independent checks
-
-- [Treasury](tests/treasury_checks.py) uses integer contrasts to check all 994 changes and annual endpoints. The [data note](docs/treasury.md#source-data) links the four official files.
-- [Wages](tests/wage_checks.py) checks 46,128 rank predictions and rounding bounds using integer arithmetic, and verifies all 72 percentile comparisons. The package contains aggregate readings, grid labels and reference ranks. To recreate these inputs, download the [original Econometric Society archive](https://www.econometricsociety.org/publications/econometrica/2013/11/01/inference-counterfactual-distributions/supp/10582_data_and_programs_0.zip) separately and run the command below. The [generator](tools/wage_release.py) verifies the archive digest before reading it.
-- [Sectors](tests/sector_checks.py) reconstructs all 16,000 intervals using pairwise contrasts and numerical inversion of the gamma distribution.
+## Verify the mathematics
 
 ~~~sh
-python reproduce.py --audit --wage-source /path/to/10582_data_and_programs_0.zip
-~~~
-
-## Lean checks
-
-Run a single module, the paper selection or the full inventory. The first run downloads the pinned Lean and mathlib environment. The four [new identities](verification/Proofs/Release21.lean) check the weighted wage release, its inversion, the group residual and the three-firm example. They complement the written identification, probability and coverage arguments.
-
-~~~sh
-bash verification/check.sh Release21
-bash verification/check.sh core
+bash verification/check.sh NetworkShare
 bash verification/check.sh all
 ~~~
 
-For earlier versions, [revision f969223eaa7c](https://github.com/TrompetteMarine/spatial-boostrap-replication/tree/f969223eaa7c04379a8afc64e30e7eee620a91c5) preserves the complete previous replication package, including its inputs, programs and supplementary figures. Use the commit printed in the version of the paper being reproduced.
+The first command checks six statements for the application. The second runs the entire current inventory with Lean 4.19.0 and pinned Mathlib. The checker rebuilds the proofs, compares them with separately stated types and replays local declarations in the kernel. These checks cover selected steps. The reasoning connecting them and the empirical assumptions are given in the paper.
+
+## Versions
+
+Cite the full commit printed by `git rev-parse HEAD`. To reproduce the paper, check out the commit linked there before running the commands. [Earlier applications and their original environment](https://github.com/TrompetteMarine/spatial-boostrap-replication/tree/885cbd62ee94c5204157f0c03f9239a5a03e5ce1) remain available in Git history.

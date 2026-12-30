@@ -5,3 +5,6 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 .coverage
+
+/wp1715.pdf
+/extracted.csv

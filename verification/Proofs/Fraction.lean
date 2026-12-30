@@ -58,7 +58,7 @@ theorem block {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω)
     _ = _ := by
       have hh := Real.rpow_pos_of_pos ht ν
       field_simp
-      <;> ring
+      ring
 
 theorem radius {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] (A : Ω → ℝ) (m ν η K : ℝ)
