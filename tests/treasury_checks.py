@@ -8,7 +8,7 @@ from itertools import combinations, pairwise
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Joint changes and equal-weight empirical variances as printed in Section 5.1.
+# Joint changes and equal-weight empirical variances as printed in the manuscript.
 BENCHMARK = {2022: (248, "56.12"), 2023: (249, "65.16"), 2024: (249, "31.89"), 2025: (248, "23.30")}
 
 

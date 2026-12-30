@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title description">
+<title id="title">How rounding affects wage quantile recovery</title>
+<desc id="description">Each pair of bars shows the percentage of 3,844 wage quantile ranks matching the CFM benchmark and the percentage certified by the rounding bound.</desc>
+<rect width="1000" height="520" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="32" y="40" text-anchor="start" font-size="28" font-weight="700" fill="#162e44">How rounding affects wage quantile recovery</text>
+<rect x="33" y="61" width="26.000" height="12" fill="#2851a3"/>
+<text x="69" y="74" text-anchor="start" font-size="19" font-weight="700" fill="#2851a3">Matched the CFM benchmark</text>
+<rect x="404" y="61" width="26.000" height="12" fill="#007769"/>
+<text x="440" y="74" text-anchor="start" font-size="19" font-weight="700" fill="#007769">Certified by the rounding bound</text>
+<path d="M32 97L968 97" stroke="#dce4ec" fill="none"/>
+<path d="M500 119L500 451" stroke="#dce4ec" fill="none"/>
+<text x="32" y="134" text-anchor="start" font-size="21" font-weight="700" fill="#162e44">Probability of both groups  p = 1/3</text>
+<text x="32" y="171" text-anchor="start" font-size="16" font-weight="700" fill="#4b6072">Decimals</text>
+<text x="136" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">0%</text>
+<path d="M136 182L136 451" stroke="#dce4ec" fill="none"/>
+<text x="197" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">25%</text>
+<path d="M197 182L197 451" stroke="#dce4ec" fill="none"/>
+<text x="258" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">50%</text>
+<path d="M258 182L258 451" stroke="#dce4ec" fill="none"/>
+<text x="319" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">75%</text>
+<path d="M319 182L319 451" stroke="#dce4ec" fill="none"/>
+<text x="380" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">100%</text>
+<path d="M380 182L380 451" stroke="#dce4ec" fill="none"/>
+<text x="66" y="213" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">3</text>
+<g><title>3 decimals at p = 1/3. 1,588 matched and 102 certified.</title>
+<rect x="136" y="190" width="100.799" height="12" fill="#2851a3"/>
+<text x="474" y="202" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">41.31%</text>
+<rect x="136" y="210" width="6.475" height="12" fill="#007769"/>
+<text x="474" y="222" text-anchor="end" font-size="17" font-weight="700" fill="#007769">2.65%</text>
+</g>
+<text x="66" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">4</text>
+<g><title>4 decimals at p = 1/3. 3,016 matched and 1,560 certified.</title>
+<rect x="136" y="245" width="191.442" height="12" fill="#2851a3"/>
+<text x="474" y="257" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">78.46%</text>
+<rect x="136" y="265" width="99.022" height="12" fill="#007769"/>
+<text x="474" y="277" text-anchor="end" font-size="17" font-weight="700" fill="#007769">40.58%</text>
+</g>
+<text x="66" y="323" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">5</text>
+<g><title>5 decimals at p = 1/3. 3,712 matched and 3,254 certified.</title>
+<rect x="136" y="300" width="235.621" height="12" fill="#2851a3"/>
+<text x="474" y="312" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">96.57%</text>
+<rect x="136" y="320" width="206.549" height="12" fill="#007769"/>
+<text x="474" y="332" text-anchor="end" font-size="17" font-weight="700" fill="#007769">84.65%</text>
+</g>
+<text x="66" y="378" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">6</text>
+<g><title>6 decimals at p = 1/3. 3,831 matched and 3,759 certified.</title>
+<rect x="136" y="355" width="243.175" height="12" fill="#2851a3"/>
+<text x="474" y="367" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">99.66%</text>
+<rect x="136" y="375" width="238.605" height="12" fill="#007769"/>
+<text x="474" y="387" text-anchor="end" font-size="17" font-weight="700" fill="#007769">97.79%</text>
+</g>
+<text x="66" y="433" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">8</text>
+<g><title>8 decimals at p = 1/3. 3,843 matched and 3,843 certified.</title>
+<rect x="136" y="410" width="243.937" height="12" fill="#2851a3"/>
+<text x="474" y="422" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">99.97%</text>
+<rect x="136" y="430" width="243.937" height="12" fill="#007769"/>
+<text x="474" y="442" text-anchor="end" font-size="17" font-weight="700" fill="#007769">99.97%</text>
+</g>
+<text x="524" y="134" text-anchor="start" font-size="21" font-weight="700" fill="#162e44">Probability of both groups  p = 1/100</text>
+<text x="524" y="171" text-anchor="start" font-size="16" font-weight="700" fill="#4b6072">Decimals</text>
+<text x="628" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">0%</text>
+<path d="M628 182L628 451" stroke="#dce4ec" fill="none"/>
+<text x="689" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">25%</text>
+<path d="M689 182L689 451" stroke="#dce4ec" fill="none"/>
+<text x="750" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">50%</text>
+<path d="M750 182L750 451" stroke="#dce4ec" fill="none"/>
+<text x="811" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">75%</text>
+<path d="M811 182L811 451" stroke="#dce4ec" fill="none"/>
+<text x="872" y="171" text-anchor="middle" font-size="16" font-weight="400" fill="#4b6072">100%</text>
+<path d="M872 182L872 451" stroke="#dce4ec" fill="none"/>
+<text x="558" y="213" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">3</text>
+<g><title>3 decimals at p = 1/100. 379 matched and 0 certified.</title>
+<rect x="628" y="190" width="24.057" height="12" fill="#2851a3"/>
+<text x="966" y="202" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">9.86%</text>
+<text x="966" y="222" text-anchor="end" font-size="17" font-weight="700" fill="#007769">0.00%</text>
+</g>
+<text x="558" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">4</text>
+<g><title>4 decimals at p = 1/100. 769 matched and 0 certified.</title>
+<rect x="628" y="245" width="48.813" height="12" fill="#2851a3"/>
+<text x="966" y="257" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">20.01%</text>
+<text x="966" y="277" text-anchor="end" font-size="17" font-weight="700" fill="#007769">0.00%</text>
+</g>
+<text x="558" y="323" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">5</text>
+<g><title>5 decimals at p = 1/100. 2,395 matched and 911 certified.</title>
+<rect x="628" y="300" width="152.024" height="12" fill="#2851a3"/>
+<text x="966" y="312" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">62.30%</text>
+<rect x="628" y="320" width="57.826" height="12" fill="#007769"/>
+<text x="966" y="332" text-anchor="end" font-size="17" font-weight="700" fill="#007769">23.70%</text>
+</g>
+<text x="558" y="378" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">6</text>
+<g><title>6 decimals at p = 1/100. 3,539 matched and 2,665 certified.</title>
+<rect x="628" y="355" width="224.640" height="12" fill="#2851a3"/>
+<text x="966" y="367" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">92.07%</text>
+<rect x="628" y="375" width="169.162" height="12" fill="#007769"/>
+<text x="966" y="387" text-anchor="end" font-size="17" font-weight="700" fill="#007769">69.33%</text>
+</g>
+<text x="558" y="433" text-anchor="middle" font-size="21" font-weight="700" fill="#162e44">8</text>
+<g><title>8 decimals at p = 1/100. 3,837 matched and 3,826 certified.</title>
+<rect x="628" y="410" width="243.556" height="12" fill="#2851a3"/>
+<text x="966" y="422" text-anchor="end" font-size="17" font-weight="700" fill="#2851a3">99.82%</text>
+<rect x="628" y="430" width="242.857" height="12" fill="#007769"/>
+<text x="966" y="442" text-anchor="end" font-size="17" font-weight="700" fill="#007769">99.53%</text>
+</g>
+<path d="M32 469L968 469" stroke="#dce4ec" fill="none"/>
+<text x="32" y="500" text-anchor="start" font-size="17" font-weight="400" fill="#4b6072">Each comparison uses 3,844 wage quantile ranks. Every certified rank also matched the benchmark.</text>
+</g>
+</svg>

@@ -167,6 +167,10 @@ Release	ReleaseAudit.flip
 Release	ReleaseAudit.invisible
 Release	ReleaseAudit.perField
 Release17	Release17.actual
+Release21	Release21.links
+Release21	Release21.mixture
+Release21	Release21.recover
+Release21	Release21.residual
 Risk	SensorRisk.diameter
 Risk	SensorRisk.expected
 Risk	SensorRisk.testing

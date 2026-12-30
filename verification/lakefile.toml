@@ -82,6 +82,8 @@ roots = [
   "Release",
   "Release17",
   "Release17Types",
+  "Release21",
+  "Release21Types",
   "ReleaseTypes",
   "Risk",
   "RiskTypes",

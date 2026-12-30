@@ -7,7 +7,9 @@ authors:
     given-names: Gabriel L.S.
 repository-code: "https://github.com/TrompetteMarine/spatial-boostrap-replication"
 keywords:
-  - spatial statistics
+  - random fields
+  - partial identification
+  - confidence intervals
   - bootstrap
   - variance estimation
   - replication
