@@ -18,7 +18,7 @@ From the repository root, choose the scope of the run.
 | `bash verification/check.sh core` | Ten [entry modules](checks/core.txt) and their dependencies |
 | `bash verification/check.sh all` | Full [inventory](checks/targets.tsv) of 132 comparisons in 31 modules |
 
-The two profiles currently cover the same modules. A comparison checks one declared statement, which may be an intermediate lemma. The inventory includes six checks for the stock application. Any module named in its first column can be run separately with its dependencies.
+The two profiles currently cover the same modules. A comparison checks one declared statement, which may be an intermediate lemma. Six checks concern the earlier stock application. The current [insurance audit](../insurance/README.md) is verified numerically in Python. Its data and statistical assumptions are outside the Lean checks. Any module named in its first column can be run separately with its dependencies.
 
 Use **Actions → Lean proofs → Run workflow** to choose `core` or `all` on GitHub.
 Pushes and pull requests touching `verification/` run it automatically.
@@ -41,9 +41,9 @@ Set `WORKERS=1` on smaller machines.
 | Theorem 1 | [PrecisionBridge.observableUpper](Proofs/PrecisionBridgeTypes.lean) checks the upper limits. [Audit17](Proofs/Audit17Types.lean) checks the inclusion bound and divergence at equality. [Endpoint17](Proofs/Endpoint17Types.lean) controls the chance of an infinite upper endpoint on the signed family. | Construction of an observable upper bound, choice of the signed ray and coverage on that family. |
 | Theorem 2, strict levels | [PrecisionBridge](Proofs/PrecisionBridgeTypes.lean) checks coverage and expected length for the upper rate. [Release17](Proofs/Release17Types.lean) checks the lower bound from equal readings. [FullRate](Proofs/FullRateTypes.lean) treats the rare-event lower rate when all totals can be recovered. [Joint17](Proofs/Joint17Types.lean) covers the ambiguous case. | Construction of the equal-reading pair and honesty on the alternative laws. |
 | Theorem 2, equality | [Boundary18](Proofs/Boundary18Types.lean) checks inclusion, truncation, success and cost inequalities. [Select19](Proofs/Select19Types.lean) bounds the conditional miss probability over a finite partition. | Compactness, the bound on the number of components, measurable endpoints, the independent spare reading and the logarithmic integration. |
-| Section 4, grouped readings | [Groups.residual and links](Proofs/GroupsTypes.lean) check the group variance identity and the three-firm example. | The covariance criterion in Proposition 2, its sharp bound and the interpretation of allowed links. |
+| Grouped readings, example | [Groups.residual and links](Proofs/GroupsTypes.lean) check the group variance identity and the three-firm example. | The covariance criterion in Proposition 2, its sharp bound and the interpretation of allowed links. |
 | Theorem 3 and the audit cost | [Scalar17.archive](Proofs/Scalar17Types.lean) combines two sample means and a bias bound. [AuditBridge](Proofs/AuditBridgeTypes.lean) checks the three-mean audit, excess bound and rate comparisons. | Interpretation of the signed residual, moment bounds and admissibility of the rare laws. A zero moment bound gives a constant reading. |
-| Section 5 | [NetworkShare](Proofs/NetworkShareTypes.lean) checks the contrast identity, the Fieller polynomial, the bound at correlation −1 and two decisions throughout the rounding boxes. | Common bootstrap draws, centring and divisor within each column, source accuracy and the normal approximation. |
+| Earlier stock application | [NetworkShare](Proofs/NetworkShareTypes.lean) checks the contrast identity, the Fieller polynomial, the bound at correlation −1 and two decisions throughout the rounding boxes. | Common bootstrap draws, centring and divisor within each column, source accuracy and the normal approximation. |
 
 ### Stock-return rounding
 
@@ -58,8 +58,8 @@ connected interval of compatible values. Gaps between intervals are excluded.
 
 For the conditional step, suppose $\theta>0$ and $AS<\theta$. Partition the
 outcomes given the audited sum $S$ into the favourable event
-$\theta/4\le w\le 2U_0\theta$ and its complement. In `Select19.conditional`,
-use $s=S/\theta$, $z=M=2U_0$ and set the lower mass bound to $p_*$. The
+$\theta/4\le w\le 2H\theta$ and its complement. In `Select19.conditional`,
+use $s=S/\theta$, $z=M=2H$ and set the lower mass bound to $p_*$. The
 parameter named `q` in that lemma denotes $p_*$ here. The proof in the paper
 uses the spare independent field to justify that bound. The lemma combines
 the two groups and needs no atom at an individual reading. The cases
